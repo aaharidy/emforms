@@ -1,0 +1,126 @@
+# Public CI: build, typecheck, Biome on changed files, tool checks, unit + integration tests (Node), workerd tests,
+# admin component tests and the dependency audit. Every check here also runs locally.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: 22.23.4
+  ASTRO_TELEMETRY_DISABLED: "1"
+  WRANGLER_SEND_METRICS: "false"
+
+jobs:
+  checks:
+    name: Build, typecheck, lint, checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Base ref
+        id: base
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ "$EVENT" = pull_request ]; then base="origin/$BASE_REF"
+          elif [ -n "$BEFORE" ] && [ "$BEFORE" != 0000000000000000000000000000000000000000 ]; then base="$BEFORE"
+          elif git rev-parse -q --verify HEAD~1 >/dev/null; then base="HEAD~1"
+          else base="HEAD"; fi  # first commit: nothing to compare
+          echo "ref=$base" >> "$GITHUB_OUTPUT"
+      - run: pnpm build
+      - run: pnpm typecheck
+      - name: Biome (files changed vs base, never repo-wide)
+        run: pnpm exec biome check --changed --since="${{ steps.base.outputs.ref }}" --no-errors-on-unmatched --files-ignore-unknown=true
+      - name: Check-script tests
+        run: pnpm ci:test
+      - name: CI checks (seam grep, Pro imports, manifests, lockfile, changesets, size)
+        run: pnpm ci:check --skip audit
+        env:
+          CI_BASE_REF: ${{ steps.base.outputs.ref }}
+
+  workflows:
+    name: Workflow lint (actionlint)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: actionlint 1.7.7
+        uses: docker://rhysd/actionlint:1.7.7
+        with:
+          args: -color
+
+  test-node:
+    name: Unit + integration (Node) and admin components
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Unit + integration tests (Node, zero add-ons)
+        run: pnpm test:node
+      - name: Admin component tests (jsdom)
+        run: pnpm --filter emforms run test:admin
+
+  test-workerd:
+    name: Unit tests (workerd)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm test:workerd
+
+  audit:
+    name: Dependency audit (allow-list gate)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm ci:check --only audit

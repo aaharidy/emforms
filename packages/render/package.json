@@ -1,0 +1,70 @@
+{
+  "name": "@emforms/render",
+  "version": "1.0.0",
+  "description": "emforms renderer: pure SSR HTML strings, vanilla client runtime and theme CSS.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aaharidy/emforms.git",
+    "directory": "packages/render"
+  },
+  "homepage": "https://github.com/aaharidy/emforms/tree/main/packages/render#readme",
+  "bugs": {
+    "url": "https://github.com/aaharidy/emforms/issues"
+  },
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./ssr": {
+      "types": "./dist/ssr.d.ts",
+      "default": "./dist/ssr.js"
+    },
+    "./client": {
+      "types": "./dist/client.d.ts",
+      "default": "./dist/client.js"
+    },
+    "./themes/*.css": "./src/themes/*.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src/themes"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p test/tsconfig.json && tsc --noEmit -p dev/tsconfig.json",
+    "test": "pnpm run test:node && pnpm run test:workerd",
+    "test:node": "vitest run --config vitest.config.ts",
+    "test:workerd": "vitest run --config vitest.workerd.config.ts",
+    "size": "node dev/size.mjs",
+    "demo": "node dev/server.mjs",
+    "e2e": "playwright test -c dev/playwright.config.ts"
+  },
+  "dependencies": {
+    "@emforms/schema": "workspace:^"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "catalog:",
+    "@cloudflare/vitest-plugin": "catalog:",
+    "@playwright/test": "catalog:",
+    "@types/node": "catalog:",
+    "axe-core": "catalog:",
+    "jsdom": "catalog:",
+    "tsdown": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "keywords": [
+    "emforms",
+    "emdash",
+    "forms",
+    "renderer"
+  ]
+}

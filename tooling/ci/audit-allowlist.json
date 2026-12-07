@@ -1,0 +1,14 @@
+{
+  "$comment": "Accepted upstream advisories. Each entry needs a reason, the upstream packages it may come through, and an expiry date. Expired entries fail the audit.",
+  "advisories": [
+    {
+      "id": "GHSA-mrhx-c7xc-m3w5",
+      "module": "zod",
+      "versions": ["4.5.4"],
+      "via": ["emdash", "@emdash-cms/*", "@cloudflare/kumo", "@modelcontextprotocol/sdk"],
+      "reason": "EmDash 1.4.0 and its admin pin zod 4.5.4 (availability only). Our packages use zod 4.6.7; sites can add a pnpm override zod >=4.6.6 (ARCHITECTURE §13). Drop when EmDash ships the fix.",
+      "added": "2026-11-16",
+      "expires": "2027-02-16"
+    }
+  ]
+}

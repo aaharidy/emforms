@@ -1,0 +1,64 @@
+# Public e2e: both playgrounds, dev server and production build, in Chromium, Firefox and WebKit.
+# Each job runs `tooling/ci/e2e-run.mjs` (same command locally). Admin specs (dev only) run in Chromium; see playwright.ci.config.ts.
+# Traces (prod) and screenshots upload on failure only.
+name: E2E
+
+# Release gate only: started by hand or by release.yml, never on push or PR.
+on:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: 22.23.4
+  ASTRO_TELEMETRY_DISABLED: "1"
+  WRANGLER_SEND_METRICS: "false"
+
+jobs:
+  e2e:
+    name: ${{ matrix.target }} ${{ matrix.mode }} ${{ matrix.browser }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [node, cloudflare]
+        mode: [dev, prod]
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Playwright version
+        id: pw
+        run: echo "version=$(pnpm --filter @emforms/e2e exec playwright --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}-${{ matrix.browser }}
+      # The global setup warms dev servers with Chromium, so Chromium is always installed.
+      - name: Install browsers
+        run: pnpm --filter @emforms/e2e exec playwright install --with-deps chromium ${{ matrix.browser != 'chromium' && matrix.browser || '' }}
+      - run: pnpm build
+      - name: Run e2e
+        run: node tooling/ci/e2e-run.mjs --target ${{ matrix.target }} --mode ${{ matrix.mode }} --browsers ${{ matrix.browser }}
+      - name: Upload traces and screenshots
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-${{ matrix.target }}-${{ matrix.mode }}-${{ matrix.browser }}
+          path: e2e/test-results
+          retention-days: 7
+          if-no-files-found: ignore

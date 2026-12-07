@@ -1,0 +1,74 @@
+packages:
+  - "packages/*"
+  - "playgrounds/*"
+  - "e2e"
+
+# One version per tool. The private emforms-pro repo must keep a superset of this catalog.
+catalog:
+  "@astrojs/cloudflare": 14.4.8
+  "@astrojs/node": 11.1.13
+  "@astrojs/react": 7.1.9
+  "@axe-core/playwright": 4.14.0
+  "@biomejs/biome": 2.6.7
+  "@changesets/cli": 3.0.3
+  "@cloudflare/kumo": 2.6.0
+  "@cloudflare/vitest-plugin": 1.8.2
+  "@cloudflare/workers-types": 5.20261114.1
+  "@dnd-kit/core": 6.3.1
+  "@dnd-kit/sortable": 10.0.0
+  "@dnd-kit/utilities": 3.2.2
+  "@emdash-cms/admin": 1.4.0
+  "@emdash-cms/cloudflare": 1.4.0
+  "@phosphor-icons/react": 2.1.10
+  "@playwright/test": 1.64.1
+  "@tanstack/react-query": 5.90.21
+  "@testing-library/dom": 10.4.0
+  "@testing-library/react": 16.3.0
+  "@types/node": 22.20.5
+  "@types/react": 19.3.0
+  "@types/react-dom": 19.3.0
+  astro: 7.4.10
+  axe-core: 4.14.0
+  emdash: 1.4.0
+  hono: 4.13.18
+  jsdom: 30.1.3
+  react: 19.2.4
+  react-dom: 19.2.4
+  tsdown: 0.23.1
+  tsx: 4.23.15
+  typescript: 5.9.3
+  ulidx: 2.4.1
+  vitest: 4.1.12
+  wrangler: 4.162.0
+  zod: 4.6.7
+
+# Build scripts: allow only what the runtimes need.
+allowBuilds:
+  esbuild: true
+  sharp: true
+  workerd: true
+  better-sqlite3: true
+  "@biomejs/biome": true
+
+# Supply-chain cooldown (EmDash exempt).
+minimumReleaseAge: 1440
+minimumReleaseAgeExclude:
+  - emdash
+  - "@emdash-cms/*"
+  - create-emdash
+blockExoticSubdeps: true
+
+# Packages are injected (hard-linked) into the playgrounds, so emdash/astro/react resolve to one copy.
+# An edit reaches a playground only after `pnpm run build` in the package.
+injectWorkspacePackages: true
+syncInjectedDepsAfterScripts:
+  - build
+
+# One astro and one @types/node for the whole workspace (a second astro copy splits emdash in two).
+overrides:
+  astro: 7.4.10
+  "@types/node": 22.20.5
+  # Security fixes for transitive deps (GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-37g9-w4hg-h9qr, GHSA-hrxw-jjj6-2g2j).
+  "cross-spawn@>=7.0.0 <7.1.0": ^7.1.0
+  "ws@>=8.0.0 <8.23.0": ^8.23.0
+  "dompurify@<3.5.0": ^3.5.0

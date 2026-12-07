@@ -1,0 +1,51 @@
+---
+/**
+ * FormPage
+ *
+ * The `/f/[slug]` page body (surveys and the no-JS draft page, ARCHITECTURE §6.6): the form named by an `<h1>`, as a
+ * centred card (classic) or a full-screen stage (conversational). Never cached: it may show a visitor's saved
+ * answers. `/f/__emforms_check` answers a marker so the settings page can see the page exists.
+ */
+
+/**
+ * EmDash / Astro Dependencies
+ */
+import { getPublicPluginApiRouteHandler } from 'emdash/plugin-utils';
+
+/**
+ * Internal Dependencies
+ */
+import { pageOutcome, type RenderOutcome, readRenderResult } from 'emforms/astro-helpers';
+import FormEmbed from './FormEmbed.astro';
+import '@emforms/render/themes/base.css';
+import '@emforms/render/themes/paper.css';
+import '@emforms/render/themes/contrast.css';
+import '@emforms/render/themes/page.css';
+
+/** Props of `<FormPage>`. */
+interface Props {
+  /** Form slug from the route. */
+  slug: string;
+  /** Render result the page already fetched (FormRoute, for its head). */
+  result?: RenderOutcome;
+}
+
+const { slug, result } = Astro.props;
+// A component cannot stop the page cache, so this page sets no-store itself and never calls Astro.cache.
+Astro.response.headers.set('Cache-Control', 'private, no-store');
+const draft = Astro.url.searchParams.get('emf_d') ?? undefined;
+const isCheck = slug === '__emforms_check';
+const handler = getPublicPluginApiRouteHandler(Astro.locals as never);
+const fetched = isCheck ? undefined : (result ?? (await readRenderResult(handler, { form: slug, draft, url: Astro.url })));
+const shown = fetched ? pageOutcome(fetched) : undefined;
+---
+
+{
+  isCheck ? (
+    <p data-emforms-check="ok" data-emforms-page="ok">emforms page installed</p>
+  ) : (
+    <div class="emf-route" data-emf-standalone>
+      <FormEmbed form={slug} draft={draft} result={shown} />
+    </div>
+  )
+}

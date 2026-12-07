@@ -1,0 +1,12 @@
+---
+// Page with <Form slug={slug} /> for any form (e2e: a form made in the admin, embedded like a site would).
+import Form from 'emforms/astro/Form.astro';
+import Base from '../../layouts/Base.astro';
+
+const slug = Astro.params.slug ?? '';
+---
+
+<Base title="Embedded form">
+  <h1>Embedded form</h1>
+  <Form slug={slug} />
+</Base>

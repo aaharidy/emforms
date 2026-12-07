@@ -1,0 +1,41 @@
+/* emforms "Paper" theme: warm paper, serif text, small radius. Load after base.css. */
+@layer emforms {
+  .emf[data-theme="core/paper"] {
+    --emf-accent: #1f6f5c;
+    --emf-accent-text: #ffffff;
+    --emf-bg: #fbfaf7;
+    --emf-text: #22201c;
+    --emf-muted: #5e584f;
+    --emf-line: #857d70;
+    --emf-field-bg: #ffffff;
+    --emf-error: #b42318;
+    --emf-radius: 4px;
+    --emf-font: Georgia, "Iowan Old Style", "Times New Roman", serif;
+
+    padding: 1.5rem;
+  }
+
+  .emf[data-theme="core/paper"][data-scheme="dark"] {
+    --emf-accent: #7fd1b9;
+    --emf-accent-text: #10201b;
+    --emf-bg: #1d1b18;
+    --emf-text: #f2efe8;
+    --emf-muted: #b5ae9f;
+    --emf-line: #8a8273;
+    --emf-field-bg: #27241f;
+    --emf-error: #ff9b8f;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .emf[data-theme="core/paper"][data-scheme="auto"] {
+      --emf-accent: #7fd1b9;
+      --emf-accent-text: #10201b;
+      --emf-bg: #1d1b18;
+      --emf-text: #f2efe8;
+      --emf-muted: #b5ae9f;
+      --emf-line: #8a8273;
+      --emf-field-bg: #27241f;
+      --emf-error: #ff9b8f;
+    }
+  }
+}

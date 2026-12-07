@@ -1,0 +1,95 @@
+# Release (manual only). The default run is a dry run: build, all tests, release-mode checks and `pnpm pack`
+# tarballs as an artifact. It publishes to npmjs.com only when `publish` is on AND `confirm` says
+# "publish emforms", from main, through the `npm-release` environment (add required reviewers there).
+# The owner releases by hand; nothing here runs on push.
+name: Release (manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish to npmjs.com (off = dry run)
+        type: boolean
+        default: false
+      confirm:
+        description: Type "publish emforms" to confirm a real publish
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  NODE_VERSION: 22.23.4
+  ASTRO_TELEMETRY_DISABLED: "1"
+  WRANGLER_SEND_METRICS: "false"
+
+jobs:
+  # Browser tests gate every release: all 12 E2E jobs must pass before anything is published.
+  e2e:
+    name: E2E
+    uses: ./.github/workflows/e2e.yml
+    permissions:
+      contents: read
+
+  release:
+    name: Release ${{ inputs.publish && 'publish' || 'dry run' }}
+    needs: e2e
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    environment: npm-release
+    permissions:
+      contents: read
+      id-token: write # npm provenance
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm ci:test
+      - name: Release-mode checks (release gates are failures here)
+        run: pnpm ci:check:release
+      - name: Pack tarballs
+        run: |
+          mkdir -p .release
+          for dir in packages/*/; do (cd "$dir" && pnpm pack --pack-destination ../../.release); done
+          ls -l .release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-tarballs
+          path: .release/*.tgz
+          retention-days: 14
+      - name: Refuse unsafe publish
+        if: inputs.publish
+        env:
+          CONFIRM: ${{ inputs.confirm }}
+          REF: ${{ github.ref }}
+        run: |
+          [ "$CONFIRM" = "publish emforms" ] || { echo "::error::confirm must be 'publish emforms'"; exit 1; }
+          [ "$REF" = refs/heads/main ] || { echo "::error::publish only from main"; exit 1; }
+          if node -e "const fs=require('fs');process.exit(fs.readdirSync('packages').some(d=>{const p=JSON.parse(fs.readFileSync('packages/'+d+'/package.json'));return !p.private&&p.version==='0.0.0'})?0:1)"; then
+            echo "::error::a package is still 0.0.0; run changeset version first"; exit 1
+          fi
+      - name: Publish to npmjs.com (provenance)
+        if: inputs.publish && inputs.confirm == 'publish emforms' && github.ref == 'refs/heads/main'
+        run: pnpm exec changeset publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NPM_CONFIG_PROVENANCE: "true"
+      - name: Dry run summary
+        if: ${{ !inputs.publish }}
+        run: echo "Dry run only. Nothing was published." >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,191 @@
+/* Analytics: stat tiles, line chart (2 px lines, hairline grid, end labels), tooltip; dashboard widgets. */
+.emf-admin-tiles {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--emf-admin-space-3);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+/* Four tiles in one row when there is room, else 2 x 2 (never 3 + 1, A2). */
+@container emf-page (min-width: 820px) {
+  .emf-admin-tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.emf-admin-tile {
+  padding: var(--emf-admin-space-4) var(--emf-admin-space-4);
+  border: 1px solid var(--emf-admin-line);
+  border-radius: var(--emf-admin-radius-lg);
+  background: var(--emf-admin-base);
+}
+.emf-admin-tile__label {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--emf-admin-subtle);
+}
+.emf-admin-tile__value {
+  margin: var(--emf-admin-gap-tight) 0;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--emf-admin-strong);
+  font-variant-numeric: tabular-nums;
+}
+.emf-admin-delta {
+  margin: 0;
+  font-size: 13px;
+}
+.emf-admin-chart {
+  margin: 0;
+  display: grid;
+  /* the measured width must not be held open by the SVG's own width */
+  grid-template-columns: minmax(0, 1fr);
+  min-inline-size: 0;
+  gap: var(--emf-admin-space-2);
+}
+.emf-admin-legend {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--emf-admin-space-4);
+  font-size: 13px;
+}
+.emf-admin-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--emf-admin-space-2);
+}
+.emf-admin-legend__swatch {
+  display: inline-block;
+  inline-size: 12px;
+  block-size: 3px;
+  border-radius: 2px;
+}
+.emf-admin-chart__box {
+  position: relative;
+  min-inline-size: 0;
+}
+/* Real pixel size: width/height attributes match the measured box; never scaled by CSS. */
+.emf-admin-chart__svg {
+  display: block;
+  max-inline-size: none;
+  border-radius: var(--emf-admin-radius);
+}
+.emf-admin-chart__svg:focus-visible {
+  outline: 2px solid var(--emf-admin-focus);
+  outline-offset: 4px;
+}
+.emf-admin-chart__grid {
+  stroke: var(--emf-admin-grid);
+  stroke-width: 1;
+}
+.emf-admin-chart__tick {
+  fill: var(--emf-admin-subtle);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.emf-admin-chart__dot {
+  stroke: var(--emf-admin-base);
+  stroke-width: 2;
+}
+/* Today is still running: an open dot at the end of the dashed segment. */
+.emf-admin-chart__dot--today {
+  fill: var(--emf-admin-base);
+}
+.emf-admin-chart__cross {
+  stroke: var(--emf-admin-subtle);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+.emf-admin-tooltip {
+  position: absolute;
+  inset-block-start: 0;
+  transform: translateX(-50%);
+  display: grid;
+  gap: 2px;
+  padding: var(--emf-admin-space-2) var(--emf-admin-space-3);
+  min-inline-size: 150px;
+  border: 1px solid var(--emf-admin-line);
+  border-radius: var(--emf-admin-radius);
+  background: var(--emf-admin-base);
+  box-shadow: var(--emf-admin-shadow-m);
+  font-size: 12px;
+  pointer-events: none;
+}
+.emf-admin-tooltip:dir(rtl) {
+  transform: translateX(50%);
+}
+.emf-admin-tooltip__row {
+  display: flex;
+  align-items: center;
+  gap: var(--emf-admin-space-2);
+}
+.emf-admin-tooltip__row b {
+  margin-inline-start: auto;
+  font-variant-numeric: tabular-nums;
+}
+.emf-admin-spark {
+  inline-size: 124px;
+  block-size: 40px;
+  flex: none;
+}
+.emf-admin-recent {
+  display: flex;
+  align-items: center;
+  gap: var(--emf-admin-space-3);
+  min-inline-size: 0;
+  color: inherit;
+  text-decoration: none;
+}
+.emf-admin-recent:hover strong {
+  text-decoration: underline;
+}
+.emf-admin-health {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: var(--emf-admin-space-3);
+  align-items: start;
+  padding: var(--emf-admin-space-3) var(--emf-admin-space-3);
+  border: 1px solid var(--emf-admin-line);
+  border-radius: var(--emf-admin-radius);
+}
+.emf-admin-health--warning > svg {
+  color: var(--emf-admin-warn);
+}
+.emf-admin-health--error > svg {
+  color: var(--emf-admin-danger);
+}
+.emf-admin-health--info > svg {
+  color: var(--emf-admin-link);
+}
+.emf-admin-health__title {
+  margin: 0;
+  font-weight: 600;
+}
+.emf-admin-spark__base {
+  stroke: var(--emf-admin-grid);
+  stroke-width: 1;
+}
+
+/* The one quiet note on Free Analytics: text only, dismissible. */
+.emf-admin-note {
+  display: flex;
+  align-items: center;
+  gap: var(--emf-admin-gap-field);
+  padding-inline: var(--emf-admin-pad-card) var(--emf-admin-space-2);
+  border: 1px solid var(--emf-admin-line);
+  border-radius: var(--emf-admin-radius);
+  color: var(--emf-admin-subtle);
+  font-size: 13px;
+}
+.emf-admin-note > svg {
+  flex: none;
+}
+.emf-admin-note__text {
+  margin: 0;
+  flex: 1;
+}

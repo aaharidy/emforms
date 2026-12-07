@@ -1,0 +1,49 @@
+---
+/**
+ * FormEmbed
+ *
+ * PT block + <Form> renderer: gets HTML from the render route in-process. No form markup here.
+ */
+
+/**
+ * EmDash / Astro Dependencies
+ */
+import { getPublicPluginApiRouteHandler } from 'emdash/plugin-utils';
+
+/**
+ * Internal Dependencies
+ */
+import { type RenderOutcome, readRenderResult, renderChunksFor } from 'emforms/astro-helpers';
+import '@emforms/render/themes/base.css';
+
+/** Props passed by the PT block, by `<Form slug>` or by `FormPage`. */
+interface Props {
+  /** Form id (PT block) or slug (`<Form>`). */
+  form: string;
+  /** Optional mode override. */
+  mode?: 'classic' | 'conversational';
+  /** Signed draft ref; only `FormPage` passes it (that page is never cached). */
+  draft?: string;
+  /** Render result already fetched by the page (the /f/ route needs it for its head); skips a second call. */
+  result?: RenderOutcome;
+}
+
+const { form, mode, draft, result: given } = Astro.props;
+// Load add-on components entries (EmDash internal module, DECISIONS D37). Dynamic: a static import cycles on Cloudflare.
+// @ts-ignore EmDash virtual module
+await import('virtual:emdash/block-components');
+const handler = getPublicPluginApiRouteHandler(Astro.locals as never);
+const result = given ?? (await readRenderResult(handler, { form, mode, draft, url: Astro.url }));
+// Add-on chunks named in `needs` (scripts, theme CSS); the add-on's hook decides, so an add-on that is off adds none.
+// biome-ignore lint/suspicious/noExplicitAny: the SDK keeps chunk components opaque (no Astro types in the SDK)
+const chunks = renderChunksFor(result).map((c) => ({ id: c.id, Chunk: c.component as any }));
+---
+
+{result.ok ? <Fragment set:html={result.html} /> : <p class="emf-unavailable">{result.message}</p>}
+{chunks.map(({ id, Chunk }) => <Chunk chunk={id} form={form} />)}
+
+<script>
+  import { start } from 'emforms/client';
+
+  start(document);
+</script>

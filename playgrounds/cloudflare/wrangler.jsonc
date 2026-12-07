@@ -1,0 +1,15 @@
+{
+  // Local only: `wrangler dev` with local D1/R2 state in .wrangler/. Never deploy from here.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "emforms-playground",
+  "main": "./src/worker.ts",
+  "compatibility_date": "2026-02-24",
+  "compatibility_flags": ["nodejs_compat"],
+  "d1_databases": [{ "binding": "DB", "database_name": "emforms-playground" }],
+  "r2_buckets": [
+    { "binding": "MEDIA", "bucket_name": "emforms-playground-media" },
+    { "binding": "FORMS_FILES", "bucket_name": "emforms-playground-files" }
+  ],
+  // EmDash maintenance (index creation) + emforms cron need a trigger.
+  "triggers": { "crons": ["* * * * *"] }
+}

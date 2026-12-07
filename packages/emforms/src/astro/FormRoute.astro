@@ -1,0 +1,48 @@
+---
+/**
+ * FormRoute
+ *
+ * The page injected at `/f/[slug]` by `emformsPages()`. Minimal shell (FormPage draws the card); sites that want their own layout make
+ * `src/pages/f/[slug].astro` with `<FormPage slug={Astro.params.slug} />` instead. The head names the form (and the
+ * site) and uses the form's language, so it renders the form once here and passes the result down.
+ */
+
+/**
+ * EmDash / Astro Dependencies
+ */
+import { getSiteSetting } from 'emdash';
+import { getPublicPluginApiRouteHandler } from 'emdash/plugin-utils';
+
+/**
+ * Internal Dependencies
+ */
+import { pageHead, type RenderOutcome, readRenderResult } from 'emforms/astro-helpers';
+import FormPage from './FormPage.astro';
+
+export const prerender = false;
+const slug = Astro.params.slug ?? '';
+const isCheck = slug === '__emforms_check';
+const draft = Astro.url.searchParams.get('emf_d') ?? undefined;
+const handler = getPublicPluginApiRouteHandler(Astro.locals as never);
+const result: RenderOutcome | undefined = isCheck
+  ? undefined
+  : await readRenderResult(handler, { form: slug, draft, url: Astro.url });
+/** Site title, when EmDash has one (never blocks the page). */
+const site = await getSiteSetting('title').catch(() => undefined);
+const head = result ? pageHead(result, site) : { title: 'emforms', lang: 'en', dir: 'ltr' };
+---
+
+<!doctype html>
+<html lang={head.lang} dir={head.dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{head.title}</title>
+  </head>
+  <body class="emf-route-body">
+    <main>
+      <FormPage slug={slug} result={result} />
+    </main>
+  </body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "$comment": "Baseline gzip sizes in bytes from packages/render/dev/size.mjs (budgets live there). Update after an intended change: node tooling/ci/size.mjs --update.",
+  "tolerance": {
+    "bytes": 64,
+    "ratio": 0.01
+  },
+  "baseline": {
+    "core": 8417,
+    "validate": 3594,
+    "checks": 1874,
+    "uploads": 1597,
+    "conversational": 1423,
+    "reload": 799,
+    "fields": 645,
+    "turnstile": 410,
+    "base.css": 4966
+  }
+}

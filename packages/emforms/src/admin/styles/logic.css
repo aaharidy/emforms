@@ -1,0 +1,257 @@
+/* Logic tab: rule cards as sentences, logic map, path tester. The wrap is a size container, so the layout follows
+   the space we really have (EmDash's sidebar takes 260 px), not the window. */
+.emf-admin-logic-wrap {
+  container: emf-logic / inline-size;
+}
+.emf-admin-logic {
+  display: grid;
+  grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
+  gap: var(--emf-admin-space-4);
+  align-items: start;
+}
+/* Under 900 px of room the rules get the full width and the map moves below them (Typeform, Tally). */
+@container emf-logic (max-width: 899px) {
+  .emf-admin-logic {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .emf-admin-logic__rules {
+    order: -1;
+  }
+}
+/* A narrow rule card puts the question on its own line, the comparison and value under it. */
+.emf-admin-rule {
+  container: emf-rule / inline-size;
+}
+@container emf-rule (max-width: 600px) {
+  .emf-admin-logic__cond {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) auto;
+  }
+  .emf-admin-logic__cond > [data-testid="emforms-cond-question"] {
+    grid-column: 1 / -1;
+  }
+}
+@container emf-rule (max-width: 420px) {
+  .emf-admin-rule__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--emf-admin-space-1);
+  }
+  .emf-admin-rule__key {
+    padding: 0;
+  }
+}
+.emf-admin-logic__rules {
+  display: grid;
+  gap: var(--emf-admin-space-3);
+  min-width: 0;
+}
+.emf-admin-logicmap {
+  min-inline-size: 0;
+}
+.emf-admin-logicmap .emf-admin-field,
+.emf-admin-logicmap .emf-admin-fieldset {
+  min-inline-size: 0;
+}
+.emf-admin-rule {
+  display: grid;
+  gap: var(--emf-admin-space-3);
+  padding: var(--emf-admin-space-4) var(--emf-admin-space-4);
+  border: 1px solid var(--emf-admin-line);
+  border-radius: var(--emf-admin-radius-lg);
+  background: var(--emf-admin-base);
+}
+.emf-admin-rule__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--emf-admin-space-2);
+}
+.emf-admin-rule__title {
+  margin: 0;
+  flex: none;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 2px var(--emf-admin-space-2);
+  border: 1px solid var(--emf-admin-line);
+  border-radius: var(--emf-admin-radius-sm);
+}
+.emf-admin-rule__row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: var(--emf-admin-space-3);
+  align-items: start;
+}
+.emf-admin-rule__key {
+  padding-block-start: var(--emf-admin-space-2);
+  color: var(--emf-admin-subtle);
+  font-weight: 500;
+}
+.emf-admin-logic__cond {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1.2fr) minmax(0, 1.4fr) auto;
+  gap: var(--emf-admin-space-2);
+  align-items: center;
+}
+.emf-admin-logic__cond > .emf-admin-select-field,
+.emf-admin-logic__action > .emf-admin-select-field {
+  min-inline-size: 0;
+}
+.emf-admin-logic__novalue {
+  font-size: 13px;
+}
+.emf-admin-logic__hint {
+  grid-column: 1 / -1;
+}
+.emf-admin-path {
+  margin: 0;
+  padding: var(--emf-admin-space-2) var(--emf-admin-space-3);
+  border-radius: var(--emf-admin-radius);
+  background: var(--emf-admin-info-tint);
+  font-size: 13px;
+}
+.emf-admin-maplist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--emf-admin-space-1);
+}
+.emf-admin-maplist__row {
+  display: flex;
+  align-items: center;
+  gap: var(--emf-admin-space-2);
+  min-inline-size: 0;
+  min-block-size: 36px;
+  padding: var(--emf-admin-space-1) var(--emf-admin-space-2);
+  border-radius: var(--emf-admin-radius);
+  background: var(--emf-admin-elevated);
+}
+/* Neutral by default; only questions a rule touches get the tint; off-path rows fade while testing. */
+.emf-admin-maplist__row[data-logic] {
+  background: var(--emf-admin-info-tint);
+}
+.emf-admin-logicmap[data-testing] .emf-admin-maplist__row:not([data-on-path]) {
+  opacity: 0.55;
+}
+.emf-admin-maplist__label {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.emf-admin-maplist__tag {
+  font: 600 11px var(--emf-admin-mono);
+  padding: 2px var(--emf-admin-space-2);
+  border: 1px solid var(--emf-admin-line);
+  border-radius: var(--emf-admin-radius-sm);
+}
+.emf-admin-maplist__break {
+  font-size: 12px;
+  color: var(--emf-admin-subtle);
+  padding: var(--emf-admin-space-2) var(--emf-admin-space-2) 2px;
+}
+@media (max-width: 1023px) {
+  .emf-admin-logic {
+    grid-template-columns: 1fr;
+  }
+  .emf-admin-logic__cond {
+    grid-template-columns: 1fr;
+  }
+  .emf-admin-rule__row {
+    grid-template-columns: 1fr;
+    gap: var(--emf-admin-space-1);
+  }
+  .emf-admin-rule__key {
+    padding: 0;
+  }
+}
+.emf-admin-logic__action {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr) auto;
+  gap: var(--emf-admin-space-2);
+  align-items: center;
+}
+.emf-admin-rule__tools {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--emf-admin-space-2);
+  margin-inline-start: auto;
+}
+.emf-admin-rule__name {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  text-overflow: ellipsis;
+  max-inline-size: 320px;
+  border-color: transparent;
+  box-shadow: none;
+  font-weight: 500;
+}
+.emf-admin-rule__name:hover,
+.emf-admin-rule__name:focus-visible {
+  border-color: var(--emf-admin-line);
+}
+.emf-admin-rule__head[data-off] ~ .emf-admin-rule__row {
+  opacity: 0.6;
+}
+/* Path tester: score questions use a slider with the value beside it. */
+.emf-admin-tester-range {
+  display: flex;
+  align-items: center;
+  gap: var(--emf-admin-space-3);
+}
+.emf-admin-range {
+  flex: 1;
+  min-inline-size: 0;
+  accent-color: var(--emf-admin-brand);
+  min-block-size: var(--emf-admin-target);
+}
+.emf-admin-tester-range__value {
+  min-inline-size: 2ch;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+@media (max-width: 1023px) {
+  /* Phones and tablets: rules first, the map after them. */
+  .emf-admin-logic__rules {
+    order: -1;
+  }
+  .emf-admin-logic__action {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .emf-admin-logic__action > .emf-admin-select-field {
+    grid-column: 1;
+  }
+}
+/* Map arcs: one per rule, in a 36 px gutter at the start of the list. */
+.emf-admin-mapwrap {
+  position: relative;
+}
+.emf-admin-mapwrap[data-arcs] .emf-admin-maplist {
+  padding-inline-start: 36px;
+}
+.emf-admin-maparcs {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  overflow: visible;
+  color: var(--emf-admin-subtle);
+  pointer-events: none;
+}
+.emf-admin-maparcs:dir(rtl) {
+  transform: scaleX(-1);
+}
+.emf-admin-maparcs__arc path {
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.emf-admin-maparcs__arc[data-faint] path {
+  stroke-dasharray: 3 3;
+  opacity: 0.6;
+}
+.emf-admin-maplist__row--ending {
+  background: transparent;
+  border: 1px dashed var(--emf-admin-line);
+}

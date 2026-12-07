@@ -1,0 +1,113 @@
+{
+  "name": "emforms",
+  "version": "1.0.0",
+  "description": "Forms, surveys and analytics for EmDash (free, MIT).",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aaharidy/emforms.git",
+    "directory": "packages/emforms"
+  },
+  "homepage": "https://github.com/aaharidy/emforms/tree/main/packages/emforms#readme",
+  "bugs": {
+    "url": "https://github.com/aaharidy/emforms/issues"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./plugin": {
+      "types": "./dist/plugin.d.ts",
+      "default": "./dist/plugin.js"
+    },
+    "./plugin-cf": {
+      "types": "./dist/plugin-cf.d.ts",
+      "default": "./dist/plugin-cf.js"
+    },
+    "./admin": {
+      "types": "./dist/admin.d.ts",
+      "default": "./dist/admin.js"
+    },
+    "./admin.css": "./src/admin/styles.css",
+    "./astro": {
+      "types": "./dist/astro.d.ts",
+      "default": "./dist/astro.js"
+    },
+    "./astro-helpers": {
+      "types": "./dist/astro-helpers.d.ts",
+      "default": "./dist/astro-helpers.js"
+    },
+    "./astro/*.astro": "./src/astro/*.astro",
+    "./client": {
+      "types": "./dist/client.d.ts",
+      "default": "./dist/client.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src/astro/*.astro",
+    "src/admin/styles.css",
+    "src/admin/styles/*.css",
+    "src/admin/integrations/*.css",
+    "src/admin/import/*.css"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "pnpm run test:node && pnpm run test:workerd && pnpm run test:admin",
+    "test:node": "vitest run --config vitest.config.ts",
+    "test:admin": "vitest run --config vitest.admin.config.ts",
+    "test:workerd": "vitest run --config vitest.workerd.config.ts"
+  },
+  "dependencies": {
+    "@emforms/render": "workspace:^",
+    "@emforms/schema": "workspace:^",
+    "@emforms/sdk": "workspace:^",
+    "ulidx": "catalog:",
+    "zod": "catalog:"
+  },
+  "peerDependencies": {
+    "@cloudflare/kumo": "^2.6.0",
+    "@dnd-kit/core": "^6.3.1",
+    "@dnd-kit/sortable": "^10.0.0",
+    "@dnd-kit/utilities": "^3.2.2",
+    "@emdash-cms/admin": ">=1.4.0 <2",
+    "@phosphor-icons/react": "^2.1.10",
+    "@tanstack/react-query": "^5.90.0",
+    "astro": ">=7.4.0 <8",
+    "emdash": ">=1.4.0 <2",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@cloudflare/kumo": "catalog:",
+    "@cloudflare/vitest-plugin": "catalog:",
+    "@dnd-kit/core": "catalog:",
+    "@dnd-kit/sortable": "catalog:",
+    "@dnd-kit/utilities": "catalog:",
+    "@emdash-cms/admin": "catalog:",
+    "@phosphor-icons/react": "catalog:",
+    "@tanstack/react-query": "catalog:",
+    "@testing-library/dom": "catalog:",
+    "@testing-library/react": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "emdash": "catalog:",
+    "jsdom": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "tsdown": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "keywords": [
+    "emdash-plugin",
+    "astro-component",
+    "emdash",
+    "forms",
+    "surveys"
+  ]
+}

@@ -1,0 +1,12 @@
+/* emforms admin styles: emf-admin-* classes on Kumo tokens. No Tailwind utilities (the admin CSS is precompiled). */
+@import "./styles/tokens.css";
+@import "./styles/layout.css";
+@import "./styles/base.css";
+@import "./styles/controls.css";
+@import "./styles/tables.css";
+@import "./styles/builder.css";
+@import "./styles/builder-flow.css";
+@import "./styles/logic.css";
+@import "./styles/reports.css";
+@import "./integrations/integrations.css";
+@import "./import/import.css";

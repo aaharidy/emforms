@@ -1,0 +1,24 @@
+---
+/**
+ * Form
+ *
+ * Public component: `<Form slug="contact" />`.
+ */
+
+/**
+ * Internal Dependencies
+ */
+import FormEmbed from './FormEmbed.astro';
+
+/** Props of `<Form>`. */
+interface Props {
+  /** Form slug. */
+  slug: string;
+  /** Optional mode override. */
+  mode?: 'classic' | 'conversational';
+}
+
+const { slug, mode } = Astro.props;
+---
+
+<FormEmbed form={slug} mode={mode} />

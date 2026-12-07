@@ -1,0 +1,691 @@
+/* Builder flow: header states, view switch, palette popover, first run, preview frame, field sections. */
+
+/* Header: one-line save state, quiet while typing; "Published" when nothing is waiting. */
+.emf-admin-builder .emf-admin-save--unsaved,
+.emf-admin-builder .emf-admin-save--saving {
+  color: var(--emf-admin-subtle);
+}
+.emf-admin-builder .emf-admin-save--error,
+.emf-admin-builder .emf-admin-save--held,
+.emf-admin-builder .emf-admin-save--conflict {
+  white-space: nowrap;
+  max-inline-size: min(420px, 60vw);
+  min-inline-size: 0;
+}
+.emf-admin-save__text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-inline-size: 0;
+}
+.emf-admin-save > svg {
+  flex: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .emf-admin-spin {
+    animation: emf-admin-spin 900ms linear infinite;
+  }
+}
+@keyframes emf-admin-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.emf-admin-published {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--emf-admin-space-2);
+  min-block-size: var(--emf-admin-target);
+  padding: 0 var(--emf-admin-space-3);
+  border: 1px solid var(--emf-admin-line);
+  border-radius: var(--emf-admin-radius);
+  color: var(--emf-admin-ok);
+  font-weight: 500;
+}
+
+/* Builder tabs: one line that scrolls sideways on small screens. */
+.emf-admin-builder .emf-admin-seg--nav {
+  flex-wrap: nowrap;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+.emf-admin-builder .emf-admin-seg--nav > * {
+  flex: none;
+  scroll-snap-align: start;
+}
+.emf-admin-builder .emf-admin-ph__tools {
+  flex-wrap: nowrap;
+  min-inline-size: 0;
+}
+@media (max-width: 767px) {
+  .emf-admin-builder .emf-admin-ph__tools {
+    flex-wrap: wrap;
+  }
+  .emf-admin-builder .emf-admin-seg--nav {
+    mask-image: linear-gradient(to right, #000 85%, transparent);
+  }
+}
+/* Under 1180 px: one action row on the title line (save state, Preview, More, Publish); undo, redo, versions,
+   Entries and Analytics move into More, and the Edit / Preview switch joins the tab row (Typeform, Tally). */
+.emf-admin-builder .emf-admin-show-md {
+  display: none;
+}
+@media (max-width: 1179px) {
+  .emf-admin-builder .emf-admin-hide-md {
+    display: none;
+  }
+  .emf-admin-builder .emf-admin-show-md {
+    display: inline-flex;
+  }
+}
+@media (min-width: 640px) and (max-width: 1179px) {
+  .emf-admin-builder .emf-admin-ph__row,
+  .emf-admin-builder .emf-admin-ph__actions {
+    flex-wrap: nowrap;
+  }
+}
+.emf-admin-build__switch--head {
+  margin-inline-start: auto;
+}
+/* Phones: the "Published" badge is left out when the Published control already says it. */
+@media (max-width: 639px) {
+  .emf-admin-builder .emf-admin-ph__tools {
+    flex-wrap: nowrap;
+  }
+  .emf-admin-builder .emf-admin-badges[data-current] > :first-child {
+    display: none;
+  }
+}
+@media (max-width: 479px) {
+  .emf-admin-builder .emf-admin-btn-text {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+}
+
+/* Edit / Preview switch: as wide as its buttons, on the end. */
+.emf-admin-build__switch {
+  display: flex;
+  justify-content: flex-end;
+}
+@media (max-width: 767px) {
+  .emf-admin-build__switch {
+    justify-content: flex-start;
+  }
+}
+
+/* Add question bar sits right under the questions; endings follow. */
+.emf-admin-palette-bar {
+  padding-block: var(--emf-admin-space-2);
+}
+.emf-admin-palette__toggle {
+  inline-size: 100%;
+  min-block-size: 44px;
+}
+.emf-admin-outline__empty {
+  display: grid;
+  gap: var(--emf-admin-gap-tight);
+  padding: var(--emf-admin-space-3) var(--emf-admin-space-3);
+  border: 1px dashed var(--emf-admin-line);
+  border-radius: var(--emf-admin-radius);
+}
+.emf-admin-outline__empty p {
+  margin: 0;
+}
+.emf-admin-endings--collapsed {
+  margin: 0;
+  padding: var(--emf-admin-space-2) var(--emf-admin-space-3);
+  font-size: 13px;
+}
+
+/* Palette (popover and first-run pane); the popover is portalled, so colours fall back to Kumo values. */
+.emf-admin-palette-pop {
+  inline-size: min(440px, calc(100vw - 32px));
+  max-block-size: min(560px, calc(100dvh - 48px));
+  overflow-y: auto;
+  padding: var(--emf-admin-space-3, 12px);
+}
+.emf-admin-palette {
+  display: grid;
+  gap: var(--emf-admin-space-3, 12px);
+  font-size: 14px;
+}
+.emf-admin-palette .emf-admin-search {
+  max-inline-size: none;
+}
+.emf-admin-palette .emf-admin-help {
+  margin: 0;
+}
+.emf-admin-palette__group {
+  display: grid;
+  gap: var(--emf-admin-space-1, 4px);
+}
+.emf-admin-palette__head {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--emf-admin-subtle, oklch(51.5% 0 0));
+}
+.emf-admin-palette__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--emf-admin-space-1, 4px);
+}
+.emf-admin-palette__item {
+  display: flex;
+  align-items: center;
+  gap: var(--emf-admin-space-2, 8px);
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding: var(--emf-admin-space-2, 8px) var(--emf-admin-space-3, 12px);
+  border: 1px solid var(--emf-admin-hairline, oklch(93.5% 0 0));
+  border-radius: 8px;
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  color: inherit;
+  text-align: start;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.emf-admin-palette__item > svg {
+  flex: none;
+  color: var(--emf-admin-subtle, oklch(51.5% 0 0));
+}
+.emf-admin-palette__item:hover {
+  border-color: var(--emf-admin-brand, oklch(57.72% 0.2324 260));
+}
+.emf-admin-palette__item:focus-visible {
+  outline: 2px solid var(--emf-admin-focus, oklch(57.72% 0.2324 260));
+  outline-offset: 1px;
+}
+.emf-admin-first .emf-admin-pane__body {
+  padding: var(--emf-admin-space-4) var(--emf-admin-space-6);
+  display: grid;
+  align-content: start;
+  gap: var(--emf-admin-space-3);
+}
+.emf-admin-first__lead {
+  margin: 0;
+}
+.emf-admin-first .emf-admin-palette__list {
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+}
+.emf-admin-build[data-empty] .emf-admin-settings {
+  display: none;
+}
+@media (min-width: 1280px) {
+  .emf-admin-build[data-empty] .emf-admin-build__grid {
+    grid-template-columns: minmax(260px, 300px) minmax(0, 1fr);
+  }
+}
+@media (max-width: 1279px) {
+  .emf-admin-build[data-empty] .emf-admin-build__grid {
+    grid-template-columns: 1fr;
+  }
+  .emf-admin-build[data-empty] .emf-admin-outline {
+    display: none;
+  }
+}
+
+/* Preview: device frame at its real width, scaled to fit; scrolls inside its pane. */
+.emf-admin-preview {
+  background: var(--emf-admin-elevated);
+}
+.emf-admin-preview__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--emf-admin-space-2);
+  inline-size: 100%;
+}
+.emf-admin-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--emf-admin-space-1);
+  margin-inline-start: auto;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.emf-admin-preview__stage {
+  padding: var(--emf-admin-space-4);
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: var(--emf-admin-space-3);
+  min-inline-size: 0;
+}
+.emf-admin-preview__box {
+  max-inline-size: 100%;
+}
+.emf-admin-preview__frame {
+  transform-origin: top left;
+  border: 1px solid var(--emf-admin-line);
+  border-radius: var(--emf-admin-radius-lg);
+  background: #fff;
+  overflow: hidden;
+  box-shadow: var(--emf-admin-shadow-xs);
+}
+.emf-admin-preview__frame:dir(rtl) {
+  transform-origin: top right;
+}
+.emf-admin-preview__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--emf-admin-space-2);
+  padding: var(--emf-admin-space-2) var(--emf-admin-space-3);
+  border-block-end: 1px solid oklch(93.5% 0 0);
+  background: oklch(98% 0 0);
+  color: oklch(45% 0 0);
+  font-size: 12px;
+}
+.emf-admin-preview__bar > i {
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  background: oklch(88% 0 0);
+}
+.emf-admin-preview__url {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-inline-start: var(--emf-admin-space-2);
+  font-family: var(--emf-admin-mono);
+}
+.emf-admin-preview__host {
+  display: block;
+  min-block-size: 360px;
+}
+.emf-admin-preview__stage > .emf-admin-help {
+  margin: 0;
+}
+.emf-admin-preview-dialog {
+  inline-size: min(1180px, calc(100vw - 32px));
+  min-inline-size: 0;
+  max-block-size: calc(100dvh - 32px);
+  overflow: auto;
+}
+.emf-admin-preview-dialog__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--emf-admin-space-3);
+}
+.emf-admin-preview--large .emf-admin-preview__host {
+  min-block-size: 60dvh;
+}
+
+/* Field settings: four sections with a hairline and a small head. */
+.emf-admin-fs {
+  display: grid;
+  align-content: start;
+  grid-template-columns: minmax(0, 1fr);
+}
+.emf-admin-settings .emf-admin-pane__body.emf-admin-fs {
+  padding: 0;
+}
+.emf-admin-fs > .emf-admin-issues {
+  margin: var(--emf-admin-space-4) var(--emf-admin-space-4) 0;
+}
+.emf-admin-fs__sec {
+  display: grid;
+  gap: var(--emf-admin-space-4);
+  margin: 0;
+  padding: var(--emf-admin-space-4) var(--emf-admin-space-4);
+  border: 0;
+  border-block-start: 1px solid var(--emf-admin-hairline);
+  min-inline-size: 0;
+}
+.emf-admin-fs__sec:first-child,
+.emf-admin-fs > .emf-admin-issues + .emf-admin-fs__sec {
+  border-block-start: 0;
+}
+.emf-admin-fs__head {
+  float: inline-start;
+  inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--emf-admin-subtle);
+}
+.emf-admin-fs__sec > .emf-admin-fs__head + * {
+  clear: both;
+}
+/* The markup help under the question text shows while that field has focus. */
+.emf-admin-fs__question .emf-admin-field:not(:focus-within) > .emf-admin-help {
+  display: none;
+}
+
+/* Recall tokens in outline labels. */
+.emf-admin-recall-chip {
+  display: inline-block;
+  margin-inline: 2px;
+  padding: 0 var(--emf-admin-space-1);
+  border-radius: 4px;
+  background: var(--emf-admin-spine-bg);
+  color: var(--emf-admin-spine);
+  font: 600 12px / 18px var(--emf-admin-mono);
+}
+
+/* Publish dialog. */
+.emf-admin-changes {
+  margin: 0;
+  padding-inline-start: 1.2rem;
+  display: grid;
+  gap: var(--emf-admin-space-1);
+}
+.emf-admin-publish-note {
+  margin: 0;
+  padding: var(--emf-admin-space-2) var(--emf-admin-space-3);
+  border-radius: var(--emf-admin-radius);
+  background: var(--emf-admin-recessed);
+}
+
+/* Share tab: numbered steps; the slug input and its button on one row. */
+.emf-admin-steps--numbered {
+  list-style: decimal;
+}
+.emf-admin-steps--numbered > li::marker {
+  color: var(--emf-admin-subtle);
+  font-weight: 600;
+}
+.emf-admin-share-slug {
+  flex-wrap: nowrap;
+}
+.emf-admin-share-slug > .emf-admin-input {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+.emf-admin-share-slug__prefix {
+  color: var(--emf-admin-subtle);
+  font-family: var(--emf-admin-mono);
+}
+
+/* Design tab: the colour scheme is its own group under the theme cards. */
+.emf-admin-design__scheme {
+  margin-block-start: var(--emf-admin-space-6);
+  padding-block-start: var(--emf-admin-space-4);
+  border-block-start: 1px solid var(--emf-admin-hairline);
+}
+
+/* Settings head: chip, type name (truncates) and Change type on one line. */
+.emf-admin-settings .emf-admin-pane__head {
+  flex-wrap: nowrap;
+}
+.emf-admin-settings .emf-admin-pane__title {
+  flex: 1;
+  min-inline-size: 0;
+}
+.emf-admin-pane__name {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Publish blockers: one line per place, its "Open …" button at the end. */
+.emf-admin-problems__list {
+  margin: var(--emf-admin-gap-field) 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--emf-admin-gap-tight);
+}
+.emf-admin-problems__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--emf-admin-space-1) var(--emf-admin-space-3);
+}
+.emf-admin-problems__open {
+  min-block-size: var(--emf-admin-target);
+  padding-block: 0;
+  padding-inline: var(--emf-admin-space-2);
+  border-radius: var(--emf-admin-radius-sm);
+  white-space: nowrap;
+}
+/* Menu items with an icon: 8 px between icon and text (menus portal outside our token scope, so a fixed gap). */
+.emf-admin-menuitem {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+/* Builder toasts: Kumo's viewport (fixed, bottom end) moves to the bottom centre, clear of the field settings pane. */
+.emf-admin-toasts--center [role="region"][aria-live] {
+  inset-inline: 0;
+  margin-inline: auto;
+}
+/* Integration footer: Test send at the start, Remove from form at the far end. */
+.emf-int-row--split {
+  justify-content: space-between;
+}
+/* Last 5 deliveries: fixed columns (status, where, when, action), so times line up on every row. */
+.emf-admin-dlv {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content minmax(88px, max-content);
+  column-gap: var(--emf-admin-space-4);
+}
+.emf-admin-dlv__row {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  min-block-size: var(--emf-admin-target);
+  padding-block: var(--emf-admin-space-2);
+  border-block-start: 1px solid var(--emf-admin-line);
+}
+.emf-admin-dlv__row:first-child {
+  border-block-start: 0;
+}
+.emf-admin-dlv__status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--emf-admin-space-2);
+  font-weight: 500;
+}
+.emf-admin-dlv__target,
+.emf-admin-dlv__when {
+  display: grid;
+  min-inline-size: 0;
+}
+.emf-admin-dlv__name,
+.emf-admin-dlv__why {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.emf-admin-dlv__why {
+  font-size: 13px;
+}
+.emf-admin-dlv__when {
+  justify-items: end;
+  font-size: 13px;
+}
+.emf-admin-dlv__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--emf-admin-space-2);
+}
+@media (max-width: 639px) {
+  .emf-admin-dlv {
+    grid-template-columns: minmax(0, 1fr) max-content;
+  }
+  .emf-admin-dlv__target {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+/* Dialogs that list a lot (templates, Add integration): header and footer stay put, only the body scrolls. */
+.emf-admin-dialog.emf-admin-dialog--scroll {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.emf-admin-dialog--scroll > * {
+  flex: none;
+}
+.emf-admin-dialog--scroll > .emf-admin-dialog__body {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  /* room for focus rings at the scroll edges */
+  padding: 2px;
+  margin: -2px;
+}
+/* The template picker keeps its search and categories fixed; only the grid scrolls (Typeform, Tally). */
+.emf-admin-dialog--scroll > .emf-admin-dialog__body:has(> .emf-admin-picker) {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.emf-admin-dialog--scroll .emf-admin-picker {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  display: flex;
+  flex-direction: column;
+}
+.emf-admin-dialog--scroll .emf-admin-picker__scroll {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 2px;
+  margin: -2px;
+}
+/* Add integration picker. */
+.emf-int-addpick__search {
+  position: relative;
+  display: block;
+}
+.emf-int-addpick__search > svg {
+  position: absolute;
+  inset-inline-start: var(--emf-admin-space-3);
+  inset-block-start: 50%;
+  translate: 0 -50%;
+  color: var(--emf-admin-subtle);
+  pointer-events: none;
+}
+.emf-int-addpick__search > input {
+  inline-size: 100%;
+  padding-inline-start: calc(var(--emf-admin-space-3) + 24px);
+}
+.emf-int-addpick__saved,
+.emf-int-addpick__grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--emf-admin-space-2);
+}
+.emf-int-addpick__grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+}
+.emf-int-addpick__saved .emf-int-card {
+  min-block-size: var(--emf-admin-target);
+  padding-block: var(--emf-admin-space-2);
+}
+.emf-int-addpick__badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--emf-admin-space-1);
+}
+.emf-int-addpick__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--emf-admin-space-2) var(--emf-admin-space-3);
+}
+.emf-int-addpick__head .emf-admin-seg {
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+/* Share: list numbers sit inside the card padding like every other card body. */
+.emf-admin-share .emf-admin-card__body.emf-admin-steps {
+  padding-inline-start: calc(var(--emf-admin-pad-card) + var(--emf-admin-space-6));
+}
+/* Code snippet: a light block with an icon Copy in its corner (the Licence page's look). */
+.emf-admin-snippet {
+  position: relative;
+}
+.emf-admin-snippet__code {
+  padding-inline-end: calc(var(--emf-admin-target) + var(--emf-admin-space-3));
+  border: 1px solid var(--emf-admin-line);
+  background: var(--emf-admin-elevated);
+}
+.emf-admin-snippet__copy {
+  position: absolute;
+  inset-block-start: var(--emf-admin-space-1);
+  inset-inline-end: var(--emf-admin-space-1);
+}
+.emf-admin-share [data-copied] {
+  color: var(--emf-admin-ok);
+}
+/* Notification: Reply-to stays a half-width select on wide cards. */
+.emf-admin-notify__replyto {
+  max-inline-size: 360px;
+}
+/* New form, step 2: name and mode on the start, the questions it starts with on the end; same width as step 1. */
+.emf-admin-newform__step2 {
+  display: grid;
+  gap: var(--emf-admin-gap-stack) var(--emf-admin-space-6);
+  grid-template-columns: minmax(0, 1fr);
+}
+.emf-admin-newform__step2 > .emf-admin-dialog__actions {
+  grid-column: 1 / -1;
+}
+@media (min-width: 720px) {
+  .emf-admin-newform__step2 {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 260px);
+  }
+}
+.emf-admin-newform__outline {
+  display: grid;
+  align-content: start;
+  gap: var(--emf-admin-gap-field);
+  padding: var(--emf-admin-pad-card);
+  border-radius: var(--emf-admin-radius-lg);
+  background: var(--emf-admin-elevated);
+  min-inline-size: 0;
+}
+.emf-admin-newform__outline > p {
+  margin: 0;
+}
+.emf-admin-newform__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--emf-admin-gap-field);
+}
+.emf-admin-newform__list > li {
+  display: flex;
+  align-items: center;
+  gap: var(--emf-admin-space-2);
+  min-inline-size: 0;
+  font-size: 13px;
+}
+.emf-admin-newform__list > li > span:last-child {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

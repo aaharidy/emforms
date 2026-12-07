@@ -1,0 +1,92 @@
+/* Tokens on our roots only (page, portaled drawer, dialogs, widgets). Light/dark follow EmDash through light-dark(). */
+.emf-admin-page,
+.emf-admin-widget,
+.emf-admin-dialog,
+.emf-admin-drawer-layer,
+.emf-admin-empty,
+.emf-imp-page,
+.emf-int-dialog {
+  /* Touch target: 36 px with a mouse, 44 px on touch screens (WCAG 2.5.5); core and Pro controls use it. */
+  --emf-admin-target: 36px;
+  /* Spacing scale: the numbers EmDash's own pages and Kumo dialogs use. */
+  --emf-admin-space-1: 4px;
+  --emf-admin-space-2: 8px;
+  --emf-admin-space-3: 12px;
+  --emf-admin-space-4: 16px;
+  --emf-admin-space-6: 24px;
+  --emf-admin-space-8: 32px;
+  --emf-admin-space-10: 40px;
+  /* Roles: use these, not raw numbers. */
+  --emf-admin-gap-page: var(--emf-admin-space-6);
+  --emf-admin-gap-section: var(--emf-admin-space-8);
+  --emf-admin-gap-stack: var(--emf-admin-space-4);
+  --emf-admin-gap-group: var(--emf-admin-space-3);
+  --emf-admin-gap-field: var(--emf-admin-space-2);
+  --emf-admin-gap-tight: var(--emf-admin-space-1);
+  --emf-admin-pad-card: var(--emf-admin-space-4);
+  --emf-admin-pad-dialog: var(--emf-admin-space-6);
+  --emf-admin-pad-cell-block: 14px;
+  --emf-admin-pad-cell-inline: var(--emf-admin-space-4);
+  --emf-admin-pad-empty: var(--emf-admin-space-10);
+  /* Kumo subtle grey is 4.46:1 on the page; this one passes AA on every surface (DESIGN §7). */
+  --emf-admin-subtle: light-dark(oklch(51.5% 0 0), oklch(70.8% 0 0));
+  --emf-admin-text: var(--text-color-kumo-default, light-dark(oklch(21% 0.006 285.885), oklch(97% 0 0)));
+  /* Titles and selected items: EmDash's own headings use the default text colour; in its classic theme Kumo's
+     "strong" (#50575e) is lighter than body text (V3-02). */
+  --emf-admin-strong: var(--emf-admin-text);
+  --emf-admin-base: var(--color-kumo-base, light-dark(#fff, oklch(17% 0 0)));
+  --emf-admin-elevated: var(--color-kumo-elevated, light-dark(oklch(98% 0 0), oklch(12% 0 0)));
+  /* Recessed fill (segment tracks, code): Kumo's light 96%; classic's #dcdcde is a heavy slab next to its
+     #f0f0f1 table heads (V3-02, I3-28). Dark keeps the theme's value. */
+  --emf-admin-recessed: light-dark(oklch(96% 0 0), var(--color-kumo-recessed, oklch(15% 0 0)));
+  --emf-admin-tint: var(--color-kumo-tint, light-dark(oklch(97% 0 0), oklch(26.9% 0 0)));
+  --emf-admin-line: var(--color-kumo-line, light-dark(oklch(14.5% 0 0 / 0.1), oklch(32% 0 0)));
+  --emf-admin-hairline: var(--color-kumo-hairline, light-dark(oklch(93.5% 0 0), oklch(26.9% 0 0)));
+  --emf-admin-brand: var(--color-kumo-brand, oklch(57.72% 0.2324 260));
+  /* Kumo focus resolves near-black on the host; EmDash's own controls show the brand blue ring (G5). */
+  --emf-admin-focus: var(--color-kumo-brand, oklch(57.72% 0.2324 260));
+  --emf-admin-link: var(--text-color-kumo-link, light-dark(oklch(42.4% 0.199 265.638), oklch(80.9% 0.105 251.813)));
+  --emf-admin-ok: var(--text-color-kumo-success, light-dark(oklch(43.2% 0.095 166.913), oklch(76.5% 0.177 163.223)));
+  --emf-admin-warn: var(--text-color-kumo-warning, light-dark(oklch(47.6% 0.114 61.907), oklch(82.8% 0.189 84.429)));
+  --emf-admin-danger: var(--text-color-kumo-danger, light-dark(oklch(50.5% 0.213 27.518), oklch(70.4% 0.191 22.216)));
+  --emf-admin-danger-tint: var(
+    --color-kumo-danger-tint,
+    light-dark(oklch(93.6% 0.032 17.717), oklch(25.8% 0.092 26.042))
+  );
+  --emf-admin-warn-tint: var(
+    --color-kumo-warning-tint,
+    light-dark(oklch(97.3% 0.071 103.193), oklch(28.6% 0.066 53.813))
+  );
+  --emf-admin-info-tint: var(
+    --color-kumo-info-tint,
+    light-dark(oklch(93.2% 0.032 255.585), oklch(28.2% 0.091 267.935))
+  );
+  /* The spine chip: the one new visual primitive. */
+  --emf-admin-spine: light-dark(oklch(14.5% 0 0), oklch(97% 0 0));
+  --emf-admin-spine-bg: light-dark(oklch(94% 0 0), oklch(26.9% 0 0));
+  /* Chart palette (dataviz, validated in DESIGN §3): views, starts, completions. */
+  --emf-admin-viz-1: light-dark(#2a78d6, #3987e5);
+  --emf-admin-viz-2: light-dark(#eb6834, #d95926);
+  --emf-admin-viz-3: light-dark(#1baf7a, #199e70);
+  --emf-admin-grid: light-dark(#ececea, #2e2e2c);
+  --emf-admin-radius-sm: 6px;
+  --emf-admin-radius: 8px;
+  --emf-admin-radius-lg: 12px;
+  --emf-admin-shadow-xs: 0 1px 2px oklch(0% 0 0 / 0.05);
+  --emf-admin-shadow-m: 0 1px 2px oklch(0% 0 0 / 0.06), 0 8px 24px oklch(0% 0 0 / 0.08);
+  --emf-admin-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: var(--emf-admin-text);
+}
+
+/* Coarse pointers (touch) get 44 px targets. */
+@media (pointer: coarse) {
+  .emf-admin-page,
+  .emf-admin-widget,
+  .emf-admin-dialog,
+  .emf-admin-drawer-layer,
+  .emf-admin-empty,
+  .emf-imp-page,
+  .emf-int-dialog {
+    --emf-admin-target: 44px;
+  }
+}

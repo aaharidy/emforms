@@ -1,0 +1,42 @@
+{
+  "name": "@emforms/playground-node",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "emforms playground: EmDash + @astrojs/node + SQLite on port 4500.",
+  "emdash": {
+    "label": "emforms playground (Node)",
+    "seed": "seed/seed.json"
+  },
+  "scripts": {
+    "dev": "astro dev --port 4500 --host 127.0.0.1",
+    "build": "astro build",
+    "start": "node --env-file=.env ./dist/server/entry.mjs",
+    "secret": "emdash secrets generate --write=.env",
+    "reset": "node -e \"for (const f of ['data.db','data.db-shm','data.db-wal']) require('fs').rmSync(f,{force:true})\""
+  },
+  "dependencies": {
+    "@astrojs/node": "catalog:",
+    "@astrojs/react": "catalog:",
+    "@cloudflare/kumo": "catalog:",
+    "@dnd-kit/core": "catalog:",
+    "@dnd-kit/sortable": "catalog:",
+    "@dnd-kit/utilities": "catalog:",
+    "@emdash-cms/admin": "catalog:",
+    "@phosphor-icons/react": "catalog:",
+    "@tanstack/react-query": "catalog:",
+    "astro": "catalog:",
+    "emdash": "catalog:",
+    "emforms": "workspace:*",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "22.23.4",
+      "onFail": "download"
+    }
+  },
+  "devDependencies": {}
+}

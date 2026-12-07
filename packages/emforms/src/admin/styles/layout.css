@@ -1,0 +1,299 @@
+/* Layout primitives on the spacing tokens: Page, PageHeader, Section, Stack, Row, Card, dialog parts. No raw spacing. */
+.emf-admin-page {
+  container: emf-page / inline-size;
+  display: grid;
+  gap: var(--emf-admin-gap-page);
+  font-size: 14px;
+  line-height: 1.5;
+  min-inline-size: 0;
+}
+
+/* Page header: same grid as EmDash's PageHeader (title row, tools row, line under it). */
+.emf-admin-ph {
+  display: grid;
+  gap: var(--emf-admin-gap-stack);
+  padding-block-end: var(--emf-admin-space-4);
+  border-block-end: 1px solid var(--emf-admin-line);
+  min-inline-size: 0;
+}
+.emf-admin-ph__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--emf-admin-gap-tight) var(--emf-admin-gap-group);
+}
+.emf-admin-ph__titles {
+  display: grid;
+  gap: var(--emf-admin-gap-tight);
+  min-inline-size: 0;
+}
+.emf-admin-ph__title-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--emf-admin-gap-group);
+  min-block-size: 36px;
+}
+.emf-admin-ph__actions,
+.emf-admin-ph__end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--emf-admin-gap-field);
+}
+.emf-admin-ph__end {
+  margin-inline-start: auto;
+}
+/* From 640 px the actions stay on the title row; the description wraps beside them (V3-12, Export CSV at 1024). */
+@media (min-width: 640px) {
+  .emf-admin-ph__row {
+    flex-wrap: nowrap;
+  }
+  .emf-admin-ph__titles {
+    flex: 1 1 auto;
+  }
+  .emf-admin-ph__actions {
+    flex: none;
+  }
+}
+.emf-admin-ph__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--emf-admin-gap-group);
+}
+
+/* Sections: a heading row, then content 12 px below; sections sit 32 px apart. */
+.emf-admin-sections {
+  display: grid;
+  gap: var(--emf-admin-gap-section);
+  min-inline-size: 0;
+}
+.emf-admin-section {
+  display: grid;
+  gap: var(--emf-admin-gap-group);
+  align-content: start;
+  min-inline-size: 0;
+}
+.emf-admin-section__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--emf-admin-gap-group);
+}
+.emf-admin-section__titles {
+  display: grid;
+  gap: var(--emf-admin-gap-tight);
+  min-inline-size: 0;
+}
+.emf-admin-section__title {
+  margin: 0;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--emf-admin-strong);
+}
+.emf-admin-section__desc {
+  margin: 0;
+  color: var(--emf-admin-subtle);
+  max-inline-size: 80ch;
+}
+
+/* Stack (vertical) and Row (horizontal) with role gaps. */
+.emf-admin-stack {
+  display: grid;
+  gap: var(--emf-admin-gap-stack);
+  align-content: start;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+}
+.emf-admin-stack--tight {
+  gap: var(--emf-admin-gap-tight);
+}
+.emf-admin-stack--field {
+  gap: var(--emf-admin-gap-field);
+}
+.emf-admin-stack--group {
+  gap: var(--emf-admin-gap-group);
+}
+.emf-admin-stack--page {
+  gap: var(--emf-admin-gap-page);
+}
+.emf-admin-stack--section {
+  gap: var(--emf-admin-gap-section);
+}
+ul.emf-admin-stack,
+ol.emf-admin-stack {
+  list-style: none;
+}
+.emf-admin-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--emf-admin-gap-field);
+  min-inline-size: 0;
+}
+.emf-admin-row--group {
+  gap: var(--emf-admin-gap-group);
+}
+.emf-admin-row--between {
+  justify-content: space-between;
+}
+.emf-admin-row--end {
+  justify-content: flex-end;
+}
+.emf-admin-row--top {
+  align-items: flex-start;
+}
+.emf-admin-row--nowrap {
+  flex-wrap: nowrap;
+}
+
+/* Card: radius 12, line border; padded body or rows split by hairlines (EmDash settings cards). */
+.emf-admin-card {
+  background: var(--emf-admin-base);
+  border: 1px solid var(--emf-admin-line);
+  border-radius: var(--emf-admin-radius-lg);
+  min-inline-size: 0;
+}
+.emf-admin-card--pad {
+  padding: var(--emf-admin-pad-card);
+}
+.emf-admin-card--pad.emf-admin-stack,
+.emf-admin-card--pad.emf-admin-stack--field {
+  display: grid;
+}
+.emf-admin-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--emf-admin-gap-group);
+  padding: var(--emf-admin-pad-card);
+  border-block-end: 1px solid var(--emf-admin-hairline);
+}
+.emf-admin-card__head > div {
+  flex: 1;
+}
+/* A toggle in a card head keeps its full width and wraps under the title when there is no room (V3-16). */
+.emf-admin-card__head {
+  flex-wrap: wrap;
+}
+.emf-admin-card__head > :is(h2, h3, h4) {
+  flex: 1 1 16ch;
+  min-inline-size: 0;
+}
+.emf-admin-card__head > .emf-admin-seg {
+  flex: none;
+}
+.emf-admin-card__body {
+  display: grid;
+  gap: var(--emf-admin-gap-stack);
+  padding: var(--emf-admin-pad-card);
+}
+.emf-admin-card__row {
+  display: grid;
+  gap: var(--emf-admin-gap-field);
+  padding: var(--emf-admin-pad-card);
+  min-inline-size: 0;
+}
+.emf-admin-card__row + .emf-admin-card__row {
+  border-block-start: 1px solid var(--emf-admin-line);
+}
+
+/* Dialogs: Kumo's popup has no padding of its own, so every emforms dialog gets EmDash's 24 px frame. */
+.emf-admin-dialog {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--emf-admin-gap-stack);
+  padding: var(--emf-admin-pad-dialog);
+  max-inline-size: calc(100vw - 2 * var(--emf-admin-space-4));
+  max-block-size: calc(100dvh - 2 * var(--emf-admin-space-6));
+  overflow: auto;
+  font-size: 14px;
+  line-height: 1.5;
+}
+/* Three widths (plus full for previews), so dialogs stop taking the width of their content (V3-24). */
+.emf-admin-dialog.emf-admin-dialog--sm {
+  inline-size: 400px;
+  min-inline-size: 0;
+}
+.emf-admin-dialog.emf-admin-dialog--md {
+  inline-size: 512px;
+  min-inline-size: 0;
+}
+.emf-admin-dialog.emf-admin-dialog--lg {
+  inline-size: 768px;
+  min-inline-size: 0;
+}
+.emf-admin-dialog.emf-admin-dialog--full {
+  inline-size: 1180px;
+  min-inline-size: 0;
+}
+/* With a body, only the body scrolls: the title and the buttons stay in view (I3-15). */
+.emf-admin-dialog:has(> .emf-admin-dialog__body) {
+  overflow: hidden;
+}
+.emf-admin-dialog > * {
+  flex: none;
+}
+/* Dialogs open from the entry drawer (z-index 60) too, so they and their backdrop sit above it. */
+.emf-admin-dialog,
+:has(+ .emf-admin-dialog) {
+  z-index: 70;
+}
+.emf-admin-dialog__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--emf-admin-gap-stack);
+  padding-inline-end: var(--emf-admin-space-8);
+}
+.emf-admin-dialog__titles {
+  display: grid;
+  gap: var(--emf-admin-gap-tight);
+  min-inline-size: 0;
+}
+.emf-admin-dialog__title {
+  margin: 0;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--emf-admin-strong);
+}
+.emf-admin-dialog__desc {
+  margin: 0;
+  color: var(--emf-admin-subtle);
+}
+/* The 36 px Close button sits in the top-end corner, 16 px in, like EmDash's dialogs; it is last in the DOM. */
+.emf-admin-dialog__close {
+  position: absolute;
+  inset-block-start: var(--emf-admin-space-4);
+  inset-inline-end: var(--emf-admin-space-4);
+}
+.emf-admin-dialog__body {
+  display: grid;
+  gap: var(--emf-admin-gap-stack);
+  min-inline-size: 0;
+  flex: 0 1 auto;
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* room for focus rings at the scroll edge */
+  margin: calc(-1 * var(--emf-admin-space-1));
+  padding: var(--emf-admin-space-1);
+}
+.emf-admin-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--emf-admin-gap-field);
+}
+.emf-admin-dialog__actions--split > :first-child {
+  margin-inline-end: auto;
+}

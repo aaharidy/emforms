@@ -1,0 +1,208 @@
+/* emforms standalone page (/f/[slug]): page background, centred card, conversational stage. Load after the themes. */
+@layer emforms {
+  .emf-route-body {
+    margin: 0;
+    background: #f1f2f4;
+    color: #18181b;
+  }
+
+  .emf-route-body:has(.emf[data-scheme="dark"]) {
+    background: #0c0c0f;
+    color: #f4f4f5;
+    color-scheme: dark;
+  }
+
+  .emf-route-body:has(.emf[data-theme="core/paper"]) {
+    background: #eeeae1;
+  }
+
+  .emf-route-body:has(.emf[data-theme="core/paper"][data-scheme="dark"]) {
+    background: #12100e;
+  }
+
+  .emf-route-body:has(.emf[data-theme="core/contrast"]) {
+    background: #ffffff;
+  }
+
+  .emf-route-body:has(.emf[data-theme="core/contrast"][data-scheme="dark"]) {
+    background: #000000;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .emf-route-body:has(.emf[data-scheme="auto"]) {
+      background: #0c0c0f;
+      color: #f4f4f5;
+      color-scheme: dark;
+    }
+
+    .emf-route-body:has(.emf[data-theme="core/paper"][data-scheme="auto"]) {
+      background: #12100e;
+    }
+
+    .emf-route-body:has(.emf[data-theme="core/contrast"][data-scheme="auto"]) {
+      background: #000000;
+    }
+  }
+
+  /* "Use the site's font" has no site CSS here: a system stack instead of the browser serif */
+  .emf-route {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-block-size: 100dvh;
+    padding: clamp(1.5rem, 6vh, 4rem) 1rem 4rem;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .emf-route > .emf {
+    --emf-width: 42.5rem;
+    --emf-gap: 1.75rem;
+
+    box-sizing: border-box;
+    inline-size: 100%;
+    border: 1px solid color-mix(in srgb, var(--emf-text) 10%, transparent);
+    border-radius: calc(var(--emf-radius) * 2);
+    box-shadow:
+      0 1px 2px rgb(16 24 40 / 4%),
+      0 12px 32px -16px rgb(16 24 40 / 18%);
+  }
+
+  /* the card's padding belongs to the page, not the theme: every theme's title starts at the same place */
+  .emf-route > .emf[data-emf][data-theme] {
+    padding: clamp(1.5rem, 5vw, 3rem);
+  }
+
+  .emf-route > .emf[data-theme="core/contrast"] {
+    border: 2px solid var(--emf-text);
+    box-shadow: none;
+  }
+
+  .emf-route > .emf-unavailable {
+    max-inline-size: 42.5rem;
+    margin-block-start: 2rem;
+    color: inherit;
+    text-align: center;
+  }
+
+  .emf-heading--page {
+    margin-block-end: -0.25rem;
+    font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  .emf--done > .emf-heading--page,
+  .emf--closed > .emf-heading--page {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--emf-muted);
+    text-align: center;
+  }
+
+  .emf-route > .emf--done[data-emf][data-theme],
+  .emf-route > .emf--closed[data-emf][data-theme] {
+    padding-block: clamp(2rem, 7vw, 4rem);
+  }
+
+  .emf--closed > .emf-unavailable {
+    text-align: center;
+  }
+
+  /* Phones: the form is the page (no floating card) */
+  @media (max-width: 34rem) {
+    .emf-route {
+      padding: 0;
+    }
+
+    .emf-route > .emf {
+      min-block-size: 100dvh;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .emf-route > .emf[data-emf][data-theme] {
+      padding: 1.5rem 1.25rem 2.5rem;
+    }
+
+    .emf-route > .emf-unavailable {
+      padding-inline: 1.25rem;
+    }
+  }
+
+  /* Conversational (JS on): one full-screen stage, no card; the progress bar runs along the top */
+  @media (scripting: enabled) {
+    .emf-route:has(> .emf[data-mode="conversational"]) {
+      padding: 0;
+    }
+
+    .emf-route > .emf[data-mode="conversational"] {
+      --emf-width: none;
+
+      position: relative;
+      justify-content: center;
+      align-items: center;
+      min-block-size: 100dvh;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .emf-route > .emf[data-mode="conversational"][data-emf][data-theme] {
+      padding: 5rem 1.5rem 3rem;
+    }
+
+    .emf-route > .emf[data-mode="conversational"] > * {
+      inline-size: 100%;
+      max-inline-size: 45rem;
+    }
+
+    .emf-route > .emf[data-mode="conversational"] > .emf-heading--page {
+      position: absolute;
+      inset-block-start: 1.375rem;
+      inset-inline-start: 1.5rem;
+      max-inline-size: calc(100% - 3rem);
+      margin: 0;
+      overflow: hidden;
+      color: var(--emf-muted);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      letter-spacing: 0;
+      text-align: start;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .emf-route > .emf[data-mode="conversational"] > .emf-progress {
+      position: fixed;
+      z-index: 1;
+      inset-block-start: 0;
+      inset-inline: 0;
+      max-inline-size: none;
+      gap: 0;
+    }
+
+    .emf-route > .emf[data-mode="conversational"] .emf-progress__track {
+      block-size: 5px;
+      border-radius: 0;
+    }
+
+    .emf-route > .emf[data-mode="conversational"] .emf-progress__text {
+      position: absolute;
+      inset-block-start: 1.25rem;
+      inset-inline-end: 1.5rem;
+      font-size: 0.875rem;
+    }
+
+    .emf-route > .emf[data-mode="conversational"] .emf-label {
+      font-size: clamp(1.375rem, 1.05rem + 1.4vw, 2rem);
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+  }
+}

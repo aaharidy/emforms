@@ -1,0 +1,644 @@
+/* Integrations admin: emf-int-* classes on Kumo tokens. Logical properties only (RTL). No Tailwind utilities. */
+.emf-int-page,
+.emf-int-builder,
+.emf-int-dialog {
+  --emf-int-text: var(--text-color-kumo-default, light-dark(oklch(21% 0.006 285.885), oklch(97% 0 0)));
+  /* EmDash headings use the default text colour; classic's Kumo strong is lighter (V3-02). */
+  --emf-int-strong: var(--emf-int-text);
+  /* Darker than Kumo subtle: Kumo's grey is 4.46:1 on the page background (DESIGN §7). */
+  --emf-int-subtle: light-dark(oklch(51.5% 0 0), oklch(70.8% 0 0));
+  --emf-int-base: var(--color-kumo-base, light-dark(#fff, oklch(17% 0 0)));
+  --emf-int-recessed: light-dark(oklch(96% 0 0), var(--color-kumo-recessed, oklch(15% 0 0)));
+  --emf-int-line: var(--color-kumo-line, light-dark(oklch(14.5% 0 0 / 0.1), oklch(32% 0 0)));
+  --emf-int-hairline: var(--color-kumo-hairline, light-dark(oklch(93.5% 0 0), oklch(26.9% 0 0)));
+  --emf-int-ok: var(--text-color-kumo-success, light-dark(oklch(43.2% 0.095 166.913), oklch(76.5% 0.177 163.223)));
+  --emf-int-warn: var(--text-color-kumo-warning, light-dark(oklch(47.6% 0.114 61.907), oklch(82.8% 0.189 84.429)));
+  --emf-int-danger: var(--text-color-kumo-danger, light-dark(oklch(50.5% 0.213 27.518), oklch(70.4% 0.191 22.216)));
+  --emf-int-link: var(--text-color-kumo-link, light-dark(oklch(42.4% 0.199 265.638), oklch(80.9% 0.105 251.813)));
+  --emf-int-focus: var(--color-kumo-brand, oklch(57.72% 0.2324 260));
+  color: var(--emf-int-text);
+}
+
+.emf-int-page {
+  display: grid;
+  gap: var(--emf-admin-gap-page);
+}
+
+/* The tab track uses our light recessed fill, like the other pages' segmented tabs (V3-02). */
+.emf-int-page .kumo-tabs-list {
+  background-color: var(--emf-int-recessed);
+}
+
+/* Kumo's subtle grey on the tab track is 4.03:1 (classic theme) to 4.35:1; this one passes AA on both. */
+.emf-int-page .kumo-tabs-list [role="tab"]:not([aria-selected="true"]):not(:hover) {
+  color: light-dark(oklch(45% 0 0), oklch(70.8% 0 0));
+}
+
+.emf-int-builder {
+  display: grid;
+  gap: var(--emf-admin-space-4);
+}
+
+.emf-int-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--emf-admin-space-4);
+}
+
+.emf-int-title {
+  margin: 0 0 var(--emf-admin-space-1);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--emf-int-strong);
+}
+
+.emf-int-group__title {
+  margin: 0 0 var(--emf-admin-space-1);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--emf-int-strong);
+}
+
+.emf-int-muted,
+.emf-int-help {
+  margin: 0;
+  color: var(--emf-int-subtle);
+  font-size: 0.875rem;
+  max-inline-size: 72ch;
+}
+
+.emf-int-help {
+  font-size: 0.8125rem;
+}
+
+.emf-int-error {
+  margin: 0;
+  color: var(--emf-int-danger);
+  font-size: 0.875rem;
+}
+
+.emf-int-ok {
+  margin: 0;
+  color: var(--emf-int-ok);
+  font-size: 0.875rem;
+}
+
+.emf-int-notice {
+  margin: 0;
+  padding: var(--emf-admin-space-2) var(--emf-admin-space-3);
+  border-radius: 8px;
+  background: var(--emf-int-recessed);
+  font-size: 0.875rem;
+}
+
+.emf-int-sr {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.emf-int-mono,
+.emf-int-code,
+.emf-int-tile {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.emf-int-banners {
+  display: grid;
+  gap: var(--emf-admin-space-2);
+}
+
+.emf-int-banners:empty {
+  display: none;
+}
+
+.emf-int-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--emf-admin-space-2);
+}
+
+/* Table: the same head and cells as the forms and entries tables (I3-28). */
+.emf-int-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--emf-int-line);
+  border-radius: 12px;
+  background: var(--emf-int-base);
+}
+
+.emf-int-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.emf-int-table th {
+  padding: var(--emf-admin-space-3) var(--emf-admin-space-4);
+  text-align: start;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--emf-int-subtle);
+  background: var(--emf-admin-elevated, var(--color-kumo-elevated));
+  border-block-end: 1px solid var(--emf-int-line);
+}
+
+.emf-int-table td {
+  padding: var(--emf-admin-pad-cell-block, 14px) var(--emf-admin-space-4);
+  border-block-end: 1px solid var(--emf-int-hairline);
+  vertical-align: middle;
+}
+
+.emf-int-table tbody tr:last-child td {
+  border-block-end: 0;
+}
+
+.emf-int-col--tested,
+.emf-int-col--used {
+  white-space: nowrap;
+}
+
+.emf-int-col--actions {
+  inline-size: 1%;
+  white-space: nowrap;
+}
+
+.emf-int-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--emf-admin-space-1);
+}
+
+/* "Last tested" names itself only in the phone card. */
+.emf-int-card-label {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* Phones and narrow columns: one card per connection, nothing scrolls sideways (V3-10). */
+.emf-int-table-wrap--cards {
+  container-type: inline-size;
+}
+
+@container (max-width: 639px) {
+  .emf-int-table thead {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .emf-int-table,
+  .emf-int-table tbody {
+    display: block;
+  }
+  .emf-int-table tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "name actions"
+      "status status"
+      "account account"
+      "used tested";
+    align-items: center;
+    gap: var(--emf-admin-space-1) var(--emf-admin-space-3);
+    padding: var(--emf-admin-space-4);
+    border-block-end: 1px solid var(--emf-int-hairline);
+  }
+  .emf-int-table tbody tr:last-child {
+    border-block-end: 0;
+  }
+  .emf-int-table td {
+    padding: 0;
+    border: 0;
+    min-inline-size: 0;
+  }
+  .emf-int-col--name {
+    grid-area: name;
+  }
+  .emf-int-col--actions {
+    grid-area: actions;
+    inline-size: auto;
+  }
+  .emf-int-col--status {
+    grid-area: status;
+    padding-block-start: var(--emf-admin-space-2);
+  }
+  .emf-int-col--account {
+    grid-area: account;
+    overflow-wrap: anywhere;
+    color: var(--emf-int-subtle);
+    font-size: 0.8125rem;
+  }
+  .emf-int-col--used {
+    grid-area: used;
+    color: var(--emf-int-subtle);
+    font-size: 0.8125rem;
+  }
+  .emf-int-col--tested {
+    grid-area: tested;
+    justify-self: end;
+    font-size: 0.8125rem;
+  }
+  .emf-int-card-label {
+    position: static;
+    inline-size: auto;
+    block-size: auto;
+    clip: auto;
+  }
+}
+
+.emf-int-name {
+  display: flex;
+  align-items: center;
+  gap: var(--emf-admin-space-3);
+}
+
+.emf-int-name__label {
+  display: block;
+  font-weight: 500;
+  color: var(--emf-int-strong);
+}
+
+.emf-int-name__meta {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--emf-int-subtle);
+}
+
+.emf-int-tile {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: 8px;
+  background: var(--emf-int-recessed);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.emf-int-status {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--emf-admin-space-1);
+  font-weight: 500;
+}
+
+.emf-int-status--ok {
+  color: var(--emf-int-ok);
+}
+
+.emf-int-status--warn {
+  color: var(--emf-int-warn);
+}
+
+.emf-int-status--error {
+  color: var(--emf-int-danger);
+}
+
+.emf-int-status--muted {
+  color: var(--emf-admin-subtle, inherit);
+}
+
+.emf-int-result {
+  display: block;
+  margin-block-start: var(--emf-admin-space-1);
+  font-size: 0.8125rem;
+}
+
+.emf-int-result--ok {
+  color: var(--emf-int-ok);
+}
+
+.emf-int-result--error {
+  color: var(--emf-int-danger);
+}
+
+.emf-int-field-error {
+  display: block;
+  margin-block-start: var(--emf-admin-space-1);
+  color: var(--emf-int-danger);
+}
+
+.emf-int-status__why {
+  flex-basis: 100%;
+  font-weight: 400;
+  font-size: 0.8125rem;
+}
+
+/* Catalog */
+.emf-int-catalog {
+  display: grid;
+  gap: var(--emf-admin-space-6);
+}
+
+.emf-int-group {
+  display: grid;
+  gap: var(--emf-admin-space-2);
+}
+
+.emf-int-cards,
+.emf-int-uses {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: var(--emf-admin-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.emf-int-uses {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.emf-int-card {
+  display: flex;
+  align-items: center;
+  gap: var(--emf-admin-space-3);
+  min-block-size: 3.5rem;
+  padding: var(--emf-admin-space-3);
+  border: 1px solid var(--emf-int-line);
+  border-radius: 12px;
+  background: var(--emf-int-base);
+}
+
+.emf-int-card--button {
+  inline-size: 100%;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color 150ms;
+}
+
+.emf-int-card--button:hover {
+  background: var(--emf-int-recessed);
+}
+
+.emf-int-card__text {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+/* Empty and vault */
+.emf-int-empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--emf-admin-space-2);
+  padding: var(--emf-admin-space-8) var(--emf-admin-space-4);
+  border: 1px dashed var(--emf-int-line);
+  border-radius: 12px;
+  text-align: center;
+}
+
+.emf-int-vault {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--emf-admin-space-4);
+  padding: var(--emf-admin-space-4);
+  border: 1px solid var(--emf-int-line);
+  border-radius: 12px;
+  background: var(--emf-int-base);
+}
+
+.emf-int-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--emf-admin-space-2) var(--emf-admin-space-6);
+  margin: var(--emf-admin-space-3) 0 0;
+  font-size: 0.875rem;
+}
+
+.emf-int-facts dt {
+  color: var(--emf-int-subtle);
+}
+
+.emf-int-facts dd {
+  margin: 0;
+  font-weight: 500;
+}
+
+/* Dialogs and forms */
+/* Frame, padding and gaps come from .emf-admin-dialog (layout.css); only the width is ours. */
+.emf-int-dialog {
+  max-inline-size: min(36rem, calc(100vw - 2rem));
+}
+
+.emf-int-dialog a,
+.emf-int-page a {
+  color: var(--emf-int-link);
+  text-decoration: underline;
+}
+
+.emf-int-dialog__title {
+  margin: 0 0 var(--emf-admin-space-1);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.emf-int-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--emf-admin-space-2);
+  margin-block-start: var(--emf-admin-space-4);
+}
+
+.emf-int-form {
+  display: grid;
+  gap: var(--emf-admin-space-4);
+}
+
+.emf-int-steps {
+  padding: var(--emf-admin-space-3);
+  border-radius: 8px;
+  background: var(--emf-int-recessed);
+  font-size: 0.875rem;
+}
+
+.emf-int-steps__title {
+  margin: 0 0 var(--emf-admin-space-1);
+  font-weight: 500;
+}
+
+.emf-int-steps ol {
+  margin: 0;
+  padding-inline-start: var(--emf-admin-space-6);
+  list-style: decimal;
+}
+
+.emf-int-setup-code {
+  display: grid;
+  gap: var(--emf-admin-space-2);
+  margin-block-start: var(--emf-admin-space-3);
+}
+
+.emf-int-setup-code__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--emf-admin-space-2);
+  font-weight: 500;
+}
+
+.emf-int-setup-code__text {
+  max-block-size: 12rem;
+  overflow: auto;
+  padding: var(--emf-admin-space-2) var(--emf-admin-space-3);
+  border-radius: 8px;
+  background: var(--emf-int-base);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+}
+
+.emf-int-setup-code__text pre {
+  margin: 0;
+  font: inherit;
+  white-space: pre;
+}
+
+.emf-int-once,
+.emf-int-saved {
+  display: grid;
+  gap: var(--emf-admin-space-2);
+}
+
+.emf-int-once__label,
+.emf-int-saved__label,
+.emf-int-field__label {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.emf-int-once__row {
+  display: flex;
+  align-items: center;
+  gap: var(--emf-admin-space-2);
+}
+
+.emf-int-once__value,
+.emf-int-saved__value {
+  flex: 1;
+  overflow-wrap: anywhere;
+  padding: var(--emf-admin-space-2) var(--emf-admin-space-3);
+  border-radius: 8px;
+  background: var(--emf-int-recessed);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8125rem;
+}
+
+.emf-int-field {
+  display: grid;
+  gap: var(--emf-admin-space-2);
+}
+
+.emf-int-select {
+  min-block-size: 2.25rem;
+  padding-inline: var(--emf-admin-space-3);
+  border: 1px solid var(--emf-int-line);
+  border-radius: 8px;
+  background: var(--emf-int-base);
+  color: inherit;
+  font: inherit;
+}
+
+.emf-int-code {
+  margin: var(--emf-admin-space-2) 0 0;
+  overflow-x: auto;
+  padding: var(--emf-admin-space-3);
+  border-radius: 8px;
+  background: var(--emf-int-recessed);
+  font-size: 0.8125rem;
+}
+
+.emf-int-progress {
+  margin: var(--emf-admin-space-3) 0 0;
+  font-size: 0.875rem;
+}
+
+.emf-int-meter {
+  inline-size: 100%;
+}
+
+.emf-int-link {
+  margin-inline-end: auto;
+  color: var(--emf-int-link);
+  text-decoration: underline;
+}
+
+/* Builder rows */
+.emf-int-use {
+  border: 1px solid var(--emf-int-line);
+  border-radius: 12px;
+  background: var(--emf-int-base);
+}
+
+.emf-int-use__head {
+  display: flex;
+  align-items: center;
+  gap: var(--emf-admin-space-3);
+  min-block-size: 3.5rem;
+  padding: var(--emf-admin-space-2) var(--emf-admin-space-3);
+}
+
+.emf-int-use__toggle {
+  display: grid;
+  place-items: center;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.emf-int-use__toggle:hover {
+  background: var(--emf-int-recessed);
+}
+
+.emf-int-use__toggle:dir(rtl) svg {
+  transform: scaleX(-1);
+}
+
+.emf-int-use__body {
+  display: grid;
+  gap: var(--emf-admin-space-4);
+  padding: var(--emf-admin-space-3) var(--emf-admin-space-4) var(--emf-admin-space-4);
+  border-block-start: 1px solid var(--emf-int-hairline);
+}
+
+.emf-int-use__toggle:focus-visible,
+.emf-int-card--button:focus-visible,
+.emf-int-select:focus-visible,
+.emf-int-link:focus-visible {
+  outline: 2px solid var(--emf-int-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .emf-int-card--button {
+    transition: none;
+  }
+}
+
+/* Tabs only as wide as their items, like EmDash's own page tabs (G3). */
+.emf-int-tabs {
+  inline-size: max-content;
+  max-inline-size: 100%;
+}

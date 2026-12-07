@@ -1,0 +1,22 @@
+{
+  "formId": "frm_01JCXZ8Q4N7V3K2M5P6R8T9W0Y",
+  "formRev": 2,
+  "status": "new",
+  "spamReason": null,
+  "starred": false,
+  "createdAt": "2026-11-11T10:00:00.000Z",
+  "expiresAt": "2027-11-11T10:00:00.000Z",
+  "subjectHash": "3f1d0c9a",
+  "answers": {
+    "q_name": "Sam Example",
+    "q_email": "sam@example.test",
+    "q_days": ["o_sat", "o_sun"],
+    "q_guest": false,
+    "q_rate": 4,
+    "q_terms": true
+  },
+  "files": [],
+  "meta": { "country": "EG", "device": "mobile", "durationMs": 48211, "source": "block", "lang": "en" },
+  "consents": [{ "fieldId": "q_terms", "textHash": "9a8b7c", "at": "2026-11-11T10:00:00.000Z" }],
+  "ext": {}
+}

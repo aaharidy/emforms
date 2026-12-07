@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "slug": "event-signup",
+  "title": "Event sign-up",
+  "status": "published",
+  "publishedRev": 2,
+  "draft": {
+    "fields": [
+      {
+        "id": "q_name",
+        "type": "core/short_text",
+        "typeVersion": 1,
+        "label": "Your name",
+        "required": true,
+        "width": "half",
+        "settings": { "autocomplete": "name" }
+      },
+      {
+        "id": "q_email",
+        "type": "core/email",
+        "typeVersion": 1,
+        "label": "Email",
+        "required": true,
+        "width": "half",
+        "pii": true,
+        "settings": {}
+      },
+      {
+        "id": "q_days",
+        "type": "core/choice",
+        "typeVersion": 1,
+        "label": "Which days will you come?",
+        "required": true,
+        "settings": {
+          "display": "cards",
+          "multiple": true,
+          "options": [{ "id": "o_sat", "label": "Saturday" }, { "id": "o_sun", "label": "Sunday" }],
+          "minSelected": 1
+        }
+      },
+      {
+        "id": "q_guest",
+        "type": "core/yes_no",
+        "typeVersion": 1,
+        "label": "Will you bring a guest?",
+        "settings": { "yesLabel": "Yes", "noLabel": "No" }
+      },
+      {
+        "id": "q_guest_name",
+        "type": "core/short_text",
+        "typeVersion": 1,
+        "label": "Guest name",
+        "hiddenByDefault": true,
+        "required": true,
+        "settings": {}
+      },
+      {
+        "id": "p_extra",
+        "type": "core/page_break",
+        "typeVersion": 1,
+        "label": "A bit more",
+        "settings": { "title": "A bit more" }
+      },
+      {
+        "id": "q_diet",
+        "type": "core/long_text",
+        "typeVersion": 1,
+        "label": "Food needs, {{answer:q_name}}?",
+        "settings": { "rows": 3 }
+      },
+      {
+        "id": "q_rate",
+        "type": "core/scale",
+        "typeVersion": 1,
+        "label": "How excited are you?",
+        "settings": { "min": 1, "max": 5, "lowLabel": "A bit", "highLabel": "Very" }
+      },
+      {
+        "id": "h_src",
+        "type": "core/hidden",
+        "typeVersion": 1,
+        "label": "Source",
+        "settings": { "source": "query", "param": "utm_source" }
+      },
+      {
+        "id": "q_terms",
+        "type": "core/consent",
+        "typeVersion": 1,
+        "label": "Terms",
+        "required": true,
+        "settings": { "text": "I agree to the [event rules](/rules)." }
+      }
+    ],
+    "logic": [
+      {
+        "id": "r_guest",
+        "when": { "op": "eq", "left": { "field": "q_guest" }, "right": { "value": true } },
+        "then": [{ "show": "q_guest_name" }]
+      },
+      {
+        "id": "r_full",
+        "at": "q_days",
+        "when": {
+          "all": [
+            { "op": "contains", "left": { "field": "q_days" }, "right": { "value": "o_sun" } },
+            { "not": { "op": "empty", "left": { "field": "q_name" } } }
+          ]
+        },
+        "then": [{ "jump": "p_extra" }]
+      }
+    ],
+    "endings": [
+      { "id": "e_thanks", "title": "See you there, {{answer:q_name}}!", "body": "We sent the details to your email." },
+      { "id": "e_waitlist", "title": "You are on the waitlist", "body": "", "redirectUrl": "/events" }
+    ],
+    "display": {
+      "mode": "classic",
+      "layout": "inline",
+      "theme": { "id": "core/default", "tokens": { "accent": "#1f6feb", "radius": "8px" } },
+      "progress": "steps",
+      "labels": { "submit": "Sign up", "next": "Next", "back": "Back" }
+    },
+    "i18n": { "default": "en", "translations": { "ar": { "q_name.label": "اسمك", "labels.submit": "سجل" } } },
+    "ext": { "acme": { "note": "kept as-is" } }
+  },
+  "settings": {
+    "notify": [
+      {
+        "to": ["events@example.test"],
+        "subject": "New sign-up: {{answer:q_name}}",
+        "replyToField": "q_email",
+        "includeAnswers": true
+      }
+    ],
+    "autoresponder": {
+      "toField": "q_email",
+      "subject": "You are signed up",
+      "body": "Hi {{answer:q_name}}, see you soon."
+    },
+    "integrations": [
+      {
+        "id": "i_hook",
+        "integration": "core/webhook",
+        "connectionId": null,
+        "action": "send",
+        "excludePii": true,
+        "enabled": true
+      }
+    ],
+    "spam": { "turnstile": false, "honeypot": true, "minFillMs": 2000 },
+    "retentionDays": 365,
+    "ext": { "pro": { "cap": 200 } }
+  },
+  "createdAt": "2026-11-01T09:00:00.000Z",
+  "updatedAt": "2026-11-10T12:30:00.000Z",
+  "publishedAt": "2026-11-02T08:00:00.000Z"
+}

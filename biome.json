@@ -1,0 +1,157 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.7/schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true,
+    "defaultBranch": "main"
+  },
+  "files": {
+    "includes": [
+      "**",
+      "!**/dist",
+      "!**/.astro",
+      "!**/.wrangler",
+      "!**/*.astro",
+      "!**/emdash-env.d.ts",
+      "!**/vectors.json",
+      "!docs",
+      "!**/*.md",
+      "!**/*.html",
+      "!pnpm-lock.yaml"
+    ]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 120
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single",
+      "jsxQuoteStyle": "double",
+      "semicolons": "always",
+      "trailingCommas": "all"
+    }
+  },
+  "assist": {
+    "enabled": true,
+    "actions": {
+      "source": {
+        "organizeImports": "off"
+      }
+    }
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended",
+      "style": {
+        "useImportType": "error",
+        "noNonNullAssertion": "warn"
+      },
+      "suspicious": {
+        "noExplicitAny": "error",
+        "noConsole": "warn"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["packages/schema/src/**", "packages/render/src/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "emdash": "schema and render are pure: no EmDash imports.",
+                  "react": "schema and render are pure: no React.",
+                  "astro": "schema and render are pure: no Astro."
+                },
+                "patterns": [
+                  {
+                    "group": ["emdash/*", "@emdash-cms/*", "node:*", "astro:*", "react/*", "react-dom", "react-dom/*"],
+                    "message": "schema and render are pure: no EmDash, Astro, React or node:* imports."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["packages/render/src/client/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["**/ssr/**", "emforms", "emforms/*"],
+                    "message": "The client never imports ssr helpers or the plugin."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["packages/emforms/src/engine/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "emdash": "The engine talks to ports only: no EmDash imports."
+                },
+                "patterns": [
+                  {
+                    "group": ["emdash/*", "@emdash-cms/*"],
+                    "message": "The engine talks to ports only."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/*.test.ts", "**/*.test.tsx", "**/vitest*.config.ts", "**/playwright.config.ts", "tooling/**"],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noConsole": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "packages/schema/**",
+        "packages/render/test/**",
+        "packages/emforms/src/admin/**",
+        "packages/emforms/src/routes/admin/**",
+        "packages/emforms/test/admin/**",
+        "packages/emforms/src/import/**"
+      ],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noThenProperty": "off"
+          }
+        }
+      }
+    }
+  ]
+}

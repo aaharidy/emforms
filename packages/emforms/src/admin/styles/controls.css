@@ -1,0 +1,572 @@
+/* Native inputs with the Kumo look (36 px, radius 8, focus ring), segmented control, links. */
+.emf-admin-field {
+  display: grid;
+  gap: var(--emf-admin-space-2);
+  min-width: 0;
+}
+.emf-admin-field--inline {
+  display: inline-grid;
+}
+.emf-admin-field--switch {
+  gap: var(--emf-admin-gap-tight);
+}
+.emf-admin-field__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--emf-admin-space-2);
+  block-size: 20px;
+}
+/* A button in the label row ("Insert answer") keeps its target size but not the row's height: label → control
+   stays 8 px like every other field (R11). */
+.emf-admin-field__head > :not(label) {
+  margin-block: calc((20px - var(--emf-admin-target)) / 2);
+}
+.emf-admin-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--emf-admin-strong);
+}
+.emf-admin-fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  gap: var(--emf-admin-space-2);
+  min-width: 0;
+}
+.emf-admin-fieldset > legend {
+  padding: 0;
+  margin-block-end: var(--emf-admin-space-2);
+}
+.emf-admin-input,
+.emf-admin-select {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: var(--emf-admin-target);
+  padding: 0 var(--emf-admin-space-3);
+  font: inherit;
+  font-size: 14px;
+  color: var(--emf-admin-text);
+  background: var(--color-kumo-control, var(--emf-admin-base));
+  border: 1px solid var(--emf-admin-line);
+  border-radius: var(--emf-admin-radius);
+  box-shadow: var(--emf-admin-shadow-xs);
+}
+textarea.emf-admin-input {
+  padding-block: var(--emf-admin-space-2);
+  min-block-size: 72px;
+  resize: vertical;
+}
+.emf-admin-input::placeholder {
+  color: var(--text-color-kumo-placeholder, var(--emf-admin-subtle));
+}
+.emf-admin-input:focus-visible,
+.emf-admin-select:focus-visible,
+.emf-admin-color:focus-visible {
+  outline: 2px solid var(--emf-admin-focus);
+  outline-offset: 2px;
+}
+.emf-admin-input[aria-invalid="true"] {
+  border-color: var(--emf-admin-danger);
+}
+.emf-admin-input:disabled,
+.emf-admin-select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.emf-admin-input--mono {
+  font-family: var(--emf-admin-mono);
+}
+.emf-admin-input--num {
+  max-inline-size: 160px;
+}
+.emf-admin-input--short {
+  max-inline-size: 140px;
+}
+.emf-admin-select {
+  inline-size: auto;
+  max-inline-size: 100%;
+  padding-inline-end: 28px;
+}
+.emf-admin-field .emf-admin-select {
+  inline-size: 100%;
+}
+.emf-admin-select--strong {
+  font-weight: 600;
+}
+.emf-admin-search {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-inline-size: 220px;
+  flex: 1 1 220px;
+  max-inline-size: 320px;
+}
+.emf-admin-search > svg {
+  position: absolute;
+  inset-inline-start: 10px;
+  color: var(--emf-admin-subtle);
+  pointer-events: none;
+}
+.emf-admin-search .emf-admin-input {
+  padding-inline-start: 32px;
+}
+.emf-admin-radio,
+.emf-admin-check-label {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--emf-admin-space-2);
+  min-block-size: var(--emf-admin-target);
+  cursor: pointer;
+}
+.emf-admin-radio input,
+.emf-admin-check-label input {
+  margin-block-start: 3px;
+  accent-color: var(--emf-admin-brand);
+  inline-size: 16px;
+  block-size: 16px;
+}
+.emf-admin-color {
+  inline-size: 40px;
+  block-size: 36px;
+  padding: 2px;
+  border: 1px solid var(--emf-admin-line);
+  border-radius: var(--emf-admin-radius);
+  background: var(--emf-admin-base);
+  cursor: pointer;
+}
+/* Same track as Kumo Tabs on EmDash pages: recessed fill, hairline ring, only as wide as its items; scrolls on phones. */
+.emf-admin-seg {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  gap: 2px;
+  padding: 2px;
+  inline-size: max-content;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-radius: var(--emf-admin-radius);
+  background: var(--emf-admin-recessed);
+  box-shadow: inset 0 0 0 1px var(--emf-admin-hairline);
+}
+.emf-admin-seg__item {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--emf-admin-space-2);
+  min-block-size: var(--emf-admin-target);
+  padding: var(--emf-admin-space-1) var(--emf-admin-space-3);
+  border: 0;
+  border-radius: var(--emf-admin-radius-sm);
+  background: transparent;
+  color: var(--emf-admin-text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    background-color 150ms,
+    color 150ms;
+}
+.emf-admin-seg__item:hover {
+  background: var(--emf-admin-tint);
+}
+.emf-admin-seg__item:not([aria-pressed="true"], [aria-current="page"]) {
+  color: var(--emf-admin-subtle);
+}
+.emf-admin-seg__item:not([aria-pressed="true"], [aria-current="page"]):hover {
+  color: var(--emf-admin-text);
+}
+/* Selected: the highest-contrast item on the track (V3-02). */
+.emf-admin-seg__item[aria-pressed="true"],
+.emf-admin-seg__item[aria-current="page"] {
+  background: var(--emf-admin-base);
+  color: var(--emf-admin-strong);
+  font-weight: 600;
+  box-shadow:
+    var(--emf-admin-shadow-xs),
+    inset 0 0 0 1px var(--emf-admin-line);
+}
+/* Filled buttons (primary, danger): Kumo's 2 px brand ring sits on a brand fill; an offset outline shows (I3-18). */
+:is(
+    .emf-admin-page,
+    .emf-admin-widget,
+    .emf-admin-dialog,
+    .emf-admin-drawer-layer,
+    .emf-admin-empty,
+    .emf-imp-page,
+    .emf-int-dialog
+  )
+  [data-kumo-component="Button"][style*="--kumo-button-emphasis-bg"]:focus-visible {
+  outline: 2px solid var(--emf-admin-focus);
+  outline-offset: 2px;
+}
+.emf-admin-seg__item:focus-visible,
+.emf-admin-btn-link:focus-visible,
+.emf-admin-linkbtn:focus-visible,
+.emf-admin-strong-link:focus-visible {
+  outline: 2px solid var(--emf-admin-focus);
+  outline-offset: 2px;
+}
+.emf-admin-seg--sm .emf-admin-seg__item {
+  min-block-size: var(--emf-admin-target);
+  padding: 2px 10px;
+  font-size: 13px;
+}
+.emf-admin-seg__count {
+  font-size: 12px;
+  /* passes AA on the 96% track in every theme */
+  color: light-dark(oklch(45% 0 0), oklch(70.8% 0 0));
+  font-variant-numeric: tabular-nums;
+}
+.emf-admin-btn-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--emf-admin-space-2);
+  min-block-size: var(--emf-admin-target);
+  padding: 0 var(--emf-admin-space-3);
+  border-radius: var(--emf-admin-radius);
+  color: var(--emf-admin-text);
+  font-weight: 500;
+  text-decoration: none;
+}
+.emf-admin-btn-link:hover {
+  background: var(--emf-admin-tint);
+}
+.emf-admin-linkbtn {
+  border: 0;
+  background: none;
+  padding: var(--emf-admin-space-2);
+  font: inherit;
+  font-weight: 600;
+  color: var(--emf-admin-link);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.emf-admin-strong-link {
+  font-weight: 600;
+  color: var(--emf-admin-strong);
+  text-decoration: none;
+}
+.emf-admin-strong-link:hover {
+  text-decoration: underline;
+}
+.emf-admin-page a:not([class]),
+.emf-admin-drawer-layer a:not([class]),
+.emf-admin-widget a:not([class]),
+.emf-admin-dialog a:not([class]) {
+  color: var(--emf-admin-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.emf-admin-details {
+  border-block-start: 1px solid var(--emf-admin-hairline);
+  padding-block-start: var(--emf-admin-space-3);
+}
+.emf-admin-details__summary {
+  cursor: pointer;
+  font-weight: 600;
+  min-block-size: var(--emf-admin-target);
+  display: flex;
+  align-items: center;
+}
+.emf-admin-details[open] > .emf-admin-details__summary {
+  margin-block-end: var(--emf-admin-space-3);
+}
+/* Completion bar in the brand blue, as in the mockup; the browser's green read as a pass/fail rule (V3-36). */
+.emf-admin-meter {
+  appearance: none;
+  inline-size: 96px;
+  block-size: 6px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--emf-admin-hairline);
+}
+.emf-admin-meter::-webkit-meter-bar {
+  block-size: 6px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--emf-admin-hairline);
+}
+.emf-admin-meter::-webkit-meter-optimum-value,
+.emf-admin-meter::-webkit-meter-suboptimum-value,
+.emf-admin-meter::-webkit-meter-even-less-good-value {
+  border-radius: 999px;
+  background: var(--emf-admin-brand);
+}
+.emf-admin-meter::-moz-meter-bar {
+  border-radius: 999px;
+  background: var(--emf-admin-brand);
+}
+.emf-admin-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+}
+.emf-admin-list__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--emf-admin-space-3);
+  padding: var(--emf-admin-space-3) 0;
+  border-block-end: 1px solid var(--emf-admin-hairline);
+  min-block-size: 44px;
+}
+.emf-admin-list__row:last-child {
+  border-block-end: 0;
+}
+.emf-admin-list__row--wrap {
+  flex-wrap: wrap;
+}
+.emf-admin-list__row--wrap > .emf-admin-error-text {
+  flex-basis: 100%;
+  margin: 0;
+}
+.emf-admin-list__row--col {
+  flex-direction: column;
+  align-items: flex-start;
+}
+.emf-admin-dl {
+  margin: 0;
+  display: grid;
+  gap: var(--emf-admin-space-1);
+}
+.emf-admin-dl__row {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: var(--emf-admin-space-3);
+  padding: var(--emf-admin-space-1) 0;
+}
+.emf-admin-dl dt {
+  color: var(--emf-admin-subtle);
+}
+.emf-admin-dl dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.emf-admin-savebar {
+  position: sticky;
+  inset-block-end: var(--emf-admin-space-3);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--emf-admin-space-2);
+  padding: var(--emf-admin-space-3) var(--emf-admin-space-4);
+  border: 1px solid var(--emf-admin-line);
+  border-radius: var(--emf-admin-radius-lg);
+  background: var(--emf-admin-base);
+  box-shadow: var(--emf-admin-shadow-m);
+}
+.emf-admin-savebar > span {
+  margin-inline-end: auto;
+  font-weight: 600;
+}
+.emf-admin-subnav-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: var(--emf-admin-space-6);
+  align-items: start;
+}
+/* Vertical sub-nav: a plain list (no tray); the current row is a white pill. */
+.emf-admin-subnav ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--emf-admin-space-1);
+}
+.emf-admin-subnav__item {
+  display: flex;
+  align-items: center;
+  gap: var(--emf-admin-space-2);
+  inline-size: 100%;
+  min-block-size: var(--emf-admin-target);
+  padding: var(--emf-admin-space-1) var(--emf-admin-space-3);
+  border: 0;
+  border-radius: var(--emf-admin-radius);
+  background: transparent;
+  font: inherit;
+  color: var(--emf-admin-text);
+  text-align: start;
+  cursor: pointer;
+}
+.emf-admin-subnav__item:hover {
+  background: var(--emf-admin-tint);
+}
+.emf-admin-subnav__item[aria-current="true"] {
+  background: var(--emf-admin-base);
+  font-weight: 600;
+  box-shadow:
+    var(--emf-admin-shadow-xs),
+    inset 0 0 0 1px var(--emf-admin-line);
+}
+.emf-admin-subnav__item:focus-visible {
+  outline: 2px solid var(--emf-admin-focus);
+  outline-offset: 2px;
+}
+.emf-admin-subnav-body {
+  min-inline-size: 0;
+  max-inline-size: 760px;
+}
+@media (max-width: 767px) {
+  .emf-admin-subnav-layout {
+    grid-template-columns: 1fr;
+  }
+  .emf-admin-search {
+    max-inline-size: none;
+  }
+}
+
+/* Kumo buttons inside our roots follow the touch target token (Kumo `base` is 36 px; 44 px on touch). */
+:is(.emf-admin-page, .emf-admin-widget, .emf-admin-dialog, .emf-admin-drawer-layer, .emf-admin-empty)
+  :is(button, [role="button"]):not(.emf-admin-seg__item, [role="switch"]) {
+  min-block-size: var(--emf-admin-target);
+  min-inline-size: var(--emf-admin-target);
+}
+/* A Kumo Switch keeps its track shape; its label row carries the touch target instead. */
+:is(.emf-admin-page, .emf-admin-dialog, .emf-admin-drawer-layer) label:has(> [role="switch"]),
+:is(.emf-admin-page, .emf-admin-dialog, .emf-admin-drawer-layer) :has(> [role="switch"]) {
+  min-block-size: var(--emf-admin-target);
+  align-items: center;
+}
+/* A link that looks like a Kumo secondary button (page-header actions that navigate). */
+.emf-admin-btn-link--secondary {
+  padding-inline: var(--emf-admin-space-3);
+  background: var(--color-kumo-control, var(--emf-admin-base));
+  box-shadow:
+    var(--emf-admin-shadow-xs),
+    inset 0 0 0 1px var(--emf-admin-line);
+}
+.emf-admin-btn-link--secondary:hover {
+  background: var(--emf-admin-tint);
+}
+/* Radio cards: two or three equal choices with an icon and one line each. */
+.emf-admin-choice-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--emf-admin-gap-field);
+}
+.emf-admin-choice-card {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  align-items: start;
+  gap: var(--emf-admin-gap-field);
+  padding: var(--emf-admin-space-3);
+  border: 1px solid var(--emf-admin-line);
+  border-radius: var(--emf-admin-radius);
+  background: var(--emf-admin-base);
+  cursor: pointer;
+}
+.emf-admin-choice-card:has(input:checked) {
+  border-color: var(--emf-admin-brand);
+  box-shadow: inset 0 0 0 1px var(--emf-admin-brand);
+}
+.emf-admin-choice-card:has(input:focus-visible) {
+  outline: 2px solid var(--emf-admin-focus);
+  outline-offset: 2px;
+}
+.emf-admin-choice-card input {
+  margin: 2px 0 0;
+  inline-size: 16px;
+  block-size: 16px;
+  accent-color: var(--emf-admin-brand);
+}
+.emf-admin-choice-card__text {
+  display: grid;
+  gap: var(--emf-admin-gap-tight);
+}
+.emf-admin-choice-card__title {
+  font-weight: 600;
+  color: var(--emf-admin-strong);
+}
+/* Form switcher: the form name is the page subject, so the trigger is strong; rows show unread counts. */
+.emf-admin-switcher {
+  font-weight: 600;
+  max-inline-size: 320px;
+}
+.emf-admin-switcher__opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--emf-admin-gap-group);
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+.emf-admin-switcher__title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Settings controls keep a reading width: text and selects 480 px, numbers short (ST3). */
+/* Kumo select: never wider than its cell; long text ends with an ellipsis (full text in the tooltip). */
+.emf-admin-select-field {
+  min-inline-size: 0;
+}
+.emf-admin-select-field [data-kumo-part="trigger"] {
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  font-size: 14px;
+}
+:is(.emf-admin-field, .emf-admin-logic__cond, .emf-admin-logic__action, .emf-admin-rule__row)
+  .emf-admin-select-field
+  [data-kumo-part="trigger"] {
+  inline-size: 100%;
+}
+.emf-admin-select-field .emf-admin-select--invalid {
+  outline: 1px solid var(--emf-admin-danger);
+  outline-offset: -1px;
+}
+/* Label and help use the reading width (560); only the control is narrow, numbers 160 (SPACING.md, V3-18). */
+.emf-admin-subnav-body .emf-admin-field {
+  max-inline-size: 560px;
+}
+.emf-admin-subnav-body .emf-admin-field > :is(input:not([type="number"]), textarea, .emf-admin-select-field),
+.emf-admin-subnav-body .emf-admin-field .emf-admin-inline,
+.emf-admin-subnav-body > .emf-admin-select-field {
+  max-inline-size: 480px;
+}
+/* Shared select: Kumo's placeholder grey is 2.3:1; the subtle text token passes AA (DESIGN §7). */
+.emf-admin-select-field [data-placeholder] {
+  color: var(--emf-admin-subtle);
+}
+
+/* Touch: switches and checkboxes keep their look but get a 44 px hit area (WCAG 2.5.8 / our target token). */
+@media (pointer: coarse) {
+  :is(.emf-admin-page, .emf-admin-drawer-layer, .emf-admin-dialog) [role="switch"] {
+    position: relative;
+  }
+  :is(.emf-admin-page, .emf-admin-drawer-layer, .emf-admin-dialog) [role="switch"]::after {
+    content: "";
+    position: absolute;
+    inset-block: calc((100% - var(--emf-admin-target)) / 2);
+    inset-inline: calc((100% - var(--emf-admin-target)) / 2);
+    min-inline-size: var(--emf-admin-target);
+  }
+  :is(.emf-admin-page, .emf-admin-drawer-layer, .emf-admin-dialog) input[type="checkbox"] {
+    inline-size: 24px;
+    block-size: 24px;
+  }
+  .emf-admin-check {
+    min-inline-size: var(--emf-admin-target);
+  }
+}
+
+/* Touch screens: text links in tables, crumbs and inline buttons get a 44 px tall hit area (I3-17). */
+@media (pointer: coarse) {
+  .emf-admin-strong-link,
+  .emf-admin-crumbs a,
+  .emf-admin-linkbtn,
+  .emf-admin-btn-link {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--emf-admin-target);
+  }
+  .emf-admin-ft__title > .emf-admin-strong-link {
+    display: flex;
+  }
+}

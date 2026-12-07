@@ -1,0 +1,23 @@
+---
+/**
+ * FormBlock
+ *
+ * Portable Text block renderer for `_type: "emforms-form"`.
+ */
+
+/**
+ * Internal Dependencies
+ */
+import FormEmbed from './FormEmbed.astro';
+
+/** Props EmDash passes to a PT block renderer. */
+interface Props {
+  /** The block node; `form` holds the form id from the picker. */
+  node: { form?: string; slug?: string };
+}
+
+const { node } = Astro.props;
+const form = node.form ?? node.slug ?? '';
+---
+
+{form ? <FormEmbed form={form} /> : null}

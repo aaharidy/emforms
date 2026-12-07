@@ -1,0 +1,754 @@
+/* Tables (forms list, entries, daily table), bulk bar, pager, template picker, entry drawer. */
+.emf-admin-table-wrap {
+  border: 1px solid var(--emf-admin-line);
+  border-radius: var(--emf-admin-radius-lg);
+  background: var(--emf-admin-base);
+  overflow-x: auto;
+}
+.emf-admin-table-wrap--scroll {
+  max-block-size: 420px;
+  overflow-y: auto;
+}
+.emf-admin-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.emf-admin-table th {
+  text-align: start;
+  font-weight: 500;
+  color: var(--emf-admin-subtle);
+  background: var(--emf-admin-elevated);
+  padding: var(--emf-admin-space-3) var(--emf-admin-pad-cell-inline);
+  border-block-end: 1px solid var(--emf-admin-line);
+  white-space: nowrap;
+}
+.emf-admin-table td {
+  padding: var(--emf-admin-pad-cell-block) var(--emf-admin-pad-cell-inline);
+  border-block-end: 1px solid var(--emf-admin-hairline);
+  vertical-align: middle;
+}
+/* Rows hold 36 px controls (star, open): 8 px above and below gives the mockup's 52 px row. */
+.emf-admin-table--entries td {
+  padding-block: var(--emf-admin-space-2);
+}
+.emf-admin-table tbody th {
+  background: transparent;
+  color: var(--emf-admin-text);
+  font-weight: 400;
+  border-block-end: 1px solid var(--emf-admin-hairline);
+}
+.emf-admin-table tbody tr:last-child td,
+.emf-admin-table tbody tr:last-child th {
+  border-block-end: 0;
+}
+.emf-admin-table tbody tr:hover {
+  background: var(--emf-admin-tint);
+}
+.emf-admin-num {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.emf-admin-table th.emf-admin-num {
+  text-align: end;
+}
+.emf-admin-num > * {
+  margin-inline-start: var(--emf-admin-space-2);
+}
+.emf-admin-table .emf-admin-check {
+  inline-size: 44px;
+  padding-inline: var(--emf-admin-space-2) 0;
+}
+.emf-admin-check input {
+  inline-size: 16px;
+  block-size: 16px;
+  margin: 0;
+  accent-color: var(--emf-admin-brand);
+}
+/* The label is the hit area: 36 px with a mouse, 44 px on touch, so a near miss never opens the row (I3-17). */
+.emf-admin-check__hit {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: var(--emf-admin-target);
+  min-block-size: var(--emf-admin-target);
+  margin-block: calc((24px - var(--emf-admin-target)) / 2);
+  cursor: pointer;
+}
+.emf-admin-table-foot {
+  margin: 0;
+  padding: var(--emf-admin-space-3) var(--emf-admin-space-4);
+  color: var(--emf-admin-subtle);
+  font-size: 13px;
+  border-block-start: 1px solid var(--emf-admin-hairline);
+}
+/* Title on its own line box so title → slug is exactly 4 px (gap-tight). */
+.emf-admin-ft__title > .emf-admin-strong-link {
+  display: block;
+  line-height: 20px;
+}
+.emf-admin-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--emf-admin-space-3);
+  margin-block-start: var(--emf-admin-gap-tight);
+  font-size: 13px;
+  color: var(--emf-admin-subtle);
+}
+.emf-admin-meta code {
+  font-family: var(--emf-admin-mono);
+  font-size: 12px;
+  line-height: 16px;
+}
+.emf-admin-meta__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--emf-admin-space-1);
+}
+.emf-admin-completion {
+  display: flex;
+  align-items: center;
+  gap: var(--emf-admin-space-3);
+  font-variant-numeric: tabular-nums;
+}
+.emf-admin-row-actions {
+  white-space: nowrap;
+  text-align: end;
+}
+.emf-admin-colhead {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--emf-admin-space-2);
+  max-inline-size: 100%;
+}
+/* Long questions end with an ellipsis (full text in the tooltip), so Submitted and Open stay on screen. */
+.emf-admin-colhead__text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-inline-size: 24ch;
+}
+@media (max-width: 1279px) {
+  .emf-admin-colhead__text {
+    max-inline-size: 14ch;
+  }
+}
+/* The name cell stays a table cell (E2): an inner inline-flex row keeps the dot, name and badges on one line. */
+.emf-admin-entry-main {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--emf-admin-space-2);
+  max-inline-size: 100%;
+  white-space: nowrap;
+}
+.emf-admin-dot-slot {
+  display: inline-flex;
+  flex: none;
+  inline-size: 8px;
+}
+.emf-admin-entry-row {
+  cursor: pointer;
+}
+.emf-admin-entry-row:focus-visible {
+  outline: 2px solid var(--emf-admin-focus);
+  outline-offset: -2px;
+}
+.emf-admin-col--open {
+  text-align: end;
+  inline-size: 1%;
+}
+/* Submitted stays on one line ("2 days ago"), so rows keep one line each (V3-13). */
+.emf-admin-table--entries .emf-admin-col--time {
+  white-space: nowrap;
+}
+/* Forms list: the Form column takes the room; narrower tables drop secondary data first, like the mockup and
+   WPForms / Gravity Forms (V3-01). The wrap is the container, so EmDash's sidebar is counted. */
+.emf-admin-table-wrap--forms {
+  container-type: inline-size;
+}
+.emf-admin-table--forms th.emf-admin-ft__title {
+  inline-size: 40%;
+}
+.emf-admin-ft__title code {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.emf-admin-table--forms
+  :is(.emf-admin-ft__status, .emf-admin-ft__completion, .emf-admin-ft__updated, .emf-admin-ft__entries) {
+  white-space: nowrap;
+}
+/* Under 1000 px of table: no Updated column, and Edit is an icon (its accessible name stays). */
+@container (max-width: 999px) {
+  .emf-admin-table--forms .emf-admin-ft__updated {
+    display: none;
+  }
+  .emf-admin-table--forms .emf-admin-ft__edit {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+}
+/* Under 860 px: completion is the percent alone, and its notes may wrap. */
+@container (max-width: 859px) {
+  .emf-admin-table--forms .emf-admin-meter {
+    display: none;
+  }
+  .emf-admin-table--forms td.emf-admin-ft__completion {
+    white-space: normal;
+    min-inline-size: 10ch;
+  }
+}
+/* Tablets: only the first two answers (E3). */
+@media (max-width: 1024px) {
+  .emf-admin-table--entries .emf-admin-col--extra {
+    display: none;
+  }
+}
+/* Phones: one stacked row per entry; the whole row opens it (E3, m20). */
+@media (max-width: 639px) {
+  .emf-admin-table--entries thead {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .emf-admin-table--entries,
+  .emf-admin-table--entries tbody {
+    display: block;
+  }
+  .emf-admin-table--entries tr {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "check main time"
+      "check second star";
+    align-items: center;
+    column-gap: var(--emf-admin-gap-group);
+    padding: var(--emf-admin-space-3) var(--emf-admin-space-4);
+    border-block-end: 1px solid var(--emf-admin-hairline);
+  }
+  .emf-admin-table--entries tr:last-child {
+    border-block-end: 0;
+  }
+  .emf-admin-table--entries td {
+    padding: 0;
+    border: 0;
+  }
+  .emf-admin-table--entries td:first-child {
+    grid-area: check;
+  }
+  .emf-admin-table--entries .emf-admin-col--star {
+    grid-area: star;
+    justify-self: end;
+  }
+  .emf-admin-table--entries .emf-admin-col--main {
+    grid-area: main;
+    min-inline-size: 0;
+  }
+  .emf-admin-table--entries .emf-admin-col--second {
+    grid-area: second;
+    min-inline-size: 0;
+    color: var(--emf-admin-subtle);
+    padding-inline-start: var(--emf-admin-space-4);
+  }
+  /* the answer ends with an ellipsis before the star column (V3-13) */
+  .emf-admin-table--entries .emf-admin-col--second .emf-admin-cell {
+    display: block;
+    max-inline-size: 100%;
+  }
+  .emf-admin-table--entries .emf-admin-col--time {
+    grid-area: time;
+    justify-self: end;
+    color: var(--emf-admin-subtle);
+    font-size: 13px;
+  }
+  .emf-admin-table--entries .emf-admin-col--open {
+    display: none;
+  }
+}
+.emf-admin-cell {
+  display: inline-block;
+  max-inline-size: 32ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.emf-admin-dot {
+  display: inline-block;
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  background: var(--emf-admin-brand);
+  flex: none;
+}
+.emf-admin-star--on {
+  color: var(--emf-admin-warn);
+}
+.emf-admin-bulk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--emf-admin-space-2);
+  inline-size: 100%;
+  padding: var(--emf-admin-space-2) var(--emf-admin-space-3);
+  border-radius: var(--emf-admin-radius);
+  background: var(--emf-admin-info-tint);
+}
+.emf-admin-bulk__count {
+  margin: 0;
+  margin-inline-end: var(--emf-admin-space-2);
+  font-weight: 600;
+}
+.emf-admin-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--emf-admin-space-2);
+}
+.emf-admin-pager > span {
+  margin-inline-end: auto;
+}
+.emf-admin-picker {
+  display: grid;
+  gap: var(--emf-admin-space-4);
+  min-inline-size: 0;
+}
+/* Search first (focus starts there), the categories under it; nothing is wider than the dialog at 390 px. */
+.emf-admin-picker__tools {
+  display: grid;
+  gap: var(--emf-admin-space-3);
+  min-inline-size: 0;
+}
+.emf-admin-picker .emf-admin-search {
+  display: flex;
+  min-inline-size: 0;
+  max-inline-size: none;
+}
+.emf-admin-picker .emf-admin-search .emf-admin-input {
+  inline-size: 100%;
+}
+.emf-admin-picker .emf-admin-seg {
+  max-inline-size: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.emf-admin-picker .emf-admin-seg > * {
+  flex: none;
+}
+.emf-admin-tpl-grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--emf-admin-space-3);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  grid-auto-rows: 1fr;
+}
+/* One column on phones: each card is as tall as its own content. */
+@media (max-width: 479px) {
+  .emf-admin-tpl-grid {
+    grid-auto-rows: auto;
+  }
+}
+.emf-admin-tpl-grid > li {
+  display: grid;
+}
+.emf-admin-tpl {
+  display: grid;
+  align-content: start;
+  gap: var(--emf-admin-space-2);
+  grid-template-rows: auto auto 1fr auto;
+  inline-size: 100%;
+  min-block-size: 180px;
+  padding: var(--emf-admin-space-4);
+  border: 1px solid var(--emf-admin-line);
+  border-radius: var(--emf-admin-radius-lg);
+  background: var(--emf-admin-base);
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition:
+    border-color 150ms,
+    box-shadow 150ms;
+}
+.emf-admin-tpl:hover {
+  border-color: var(--emf-admin-brand);
+}
+.emf-admin-tpl:focus-visible {
+  outline: 2px solid var(--emf-admin-focus);
+  outline-offset: 2px;
+}
+.emf-admin-tpl--blank {
+  grid-template-rows: none;
+  place-content: center;
+  justify-items: center;
+  text-align: center;
+  border-style: dashed;
+}
+.emf-admin-tpl__plus {
+  display: grid;
+  place-items: center;
+  inline-size: 36px;
+  block-size: 36px;
+  border-radius: 50%;
+  background: var(--emf-admin-recessed);
+}
+.emf-admin-tpl__spine {
+  display: grid;
+  gap: var(--emf-admin-space-1);
+  padding: var(--emf-admin-space-2);
+  border-radius: var(--emf-admin-radius);
+  background: var(--emf-admin-elevated);
+}
+.emf-admin-tpl__line {
+  display: flex;
+  align-items: center;
+  gap: var(--emf-admin-space-2);
+  min-width: 0;
+}
+.emf-admin-tpl__q {
+  font-size: 12px;
+  color: var(--emf-admin-subtle);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.emf-admin-tpl__name {
+  font-weight: 600;
+  color: var(--emf-admin-strong);
+}
+.emf-admin-tpl__desc {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: 13px;
+  color: var(--emf-admin-subtle);
+}
+.emf-admin-tpl__more {
+  font-size: 12px;
+  color: var(--emf-admin-subtle);
+  padding-inline-start: var(--emf-admin-space-1);
+}
+.emf-admin-tpl__meta {
+  font-size: 12px;
+  color: var(--emf-admin-subtle);
+}
+/* Add-on template that cannot be applied now: no opacity, so text keeps AA contrast. */
+.emf-admin-tpl:disabled {
+  cursor: not-allowed;
+  border-style: dashed;
+  border-color: var(--emf-admin-line);
+  background: var(--emf-admin-elevated);
+}
+.emf-admin-tpl__reason {
+  font-size: 12px;
+  color: var(--emf-admin-warn);
+}
+.emf-admin-drawer-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+}
+.emf-admin-drawer-backdrop {
+  position: absolute;
+  inset: 0;
+  background: oklch(0% 0 0 / 0.3);
+}
+.emf-admin-drawer {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  inline-size: min(560px, 100vw);
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  background: var(--emf-admin-base);
+  color: var(--emf-admin-text);
+  box-shadow: var(--emf-admin-shadow-m);
+  font-size: 14px;
+  line-height: 1.5;
+  animation: emf-admin-slide 200ms ease-out;
+}
+@keyframes emf-admin-slide {
+  from {
+    transform: translateX(16px);
+    opacity: 0;
+  }
+}
+.emf-admin-drawer__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--emf-admin-space-3);
+  padding: var(--emf-admin-space-4) var(--emf-admin-space-6);
+  border-block-end: 1px solid var(--emf-admin-hairline);
+}
+/* The header keeps one line: the title ends with an ellipsis, the arrows and Close never wrap (I3-31). */
+.emf-admin-drawer__titles {
+  min-inline-size: 0;
+  flex: 1 1 auto;
+}
+.emf-admin-drawer__title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.emf-admin-drawer__nav {
+  display: flex;
+  flex: none;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--emf-admin-gap-tight);
+}
+/* Sections read as sections: 24 px apart, a 14 px heading in the title colour, 12 px to the content (V3-14). */
+.emf-admin-drawer__body > .emf-admin-stack {
+  gap: var(--emf-admin-gap-page);
+}
+.emf-admin-drawer__body section > .emf-admin-section-label {
+  margin-block-end: var(--emf-admin-gap-group);
+  font-size: 14px;
+  color: var(--emf-admin-strong);
+}
+.emf-admin-answers__none {
+  margin: 0;
+  font-style: italic;
+  color: var(--emf-admin-subtle);
+}
+/* Deliveries in the drawer: name, then status badge and reason, action at the end. */
+.emf-admin-edlv {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.emf-admin-edlv__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--emf-admin-gap-group);
+  padding-block: var(--emf-admin-space-3);
+  border-block-end: 1px solid var(--emf-admin-hairline);
+}
+.emf-admin-edlv__row:first-child {
+  padding-block-start: 0;
+}
+.emf-admin-edlv__row:last-child {
+  border-block-end: 0;
+}
+.emf-admin-edlv__main {
+  display: grid;
+  gap: var(--emf-admin-gap-tight);
+  min-inline-size: 0;
+}
+.emf-admin-edlv__name,
+.emf-admin-edlv__state,
+.emf-admin-edlv__note {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.emf-admin-edlv__state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--emf-admin-gap-field);
+  color: var(--emf-admin-subtle);
+  font-size: 13px;
+}
+.emf-admin-edlv__note {
+  font-size: 13px;
+}
+.emf-admin-edlv__note:empty {
+  display: none;
+}
+.emf-admin-drawer__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--emf-admin-space-2);
+  padding: var(--emf-admin-space-3) var(--emf-admin-space-6);
+  border-block-end: 1px solid var(--emf-admin-hairline);
+}
+.emf-admin-drawer__body {
+  overflow-y: auto;
+  padding: var(--emf-admin-space-6);
+}
+.emf-admin-answers {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--emf-admin-space-4);
+}
+.emf-admin-answers__row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--emf-admin-space-3);
+  align-items: start;
+}
+.emf-admin-answers__q {
+  margin: 0;
+  font-size: 13px;
+  color: var(--emf-admin-subtle);
+}
+.emf-admin-answers__a {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--emf-admin-strong);
+}
+.emf-admin-export-cols {
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+}
+.emf-admin-table--entries tr[data-unread] .emf-admin-cell {
+  font-weight: 600;
+  color: var(--emf-admin-strong);
+}
+
+/* Forms list: the entry count unit only shows in the phone card layout. */
+.emf-admin-ft__unit {
+  display: none;
+}
+/* Phones: each form is a card (title, slug and mode, Edit and menu; then status, entries and completion), no
+   sideways scroll (F2); nothing from the table is dropped but Updated (V3-36). */
+@media (max-width: 639px) {
+  .emf-admin-table--forms thead {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .emf-admin-table--forms,
+  .emf-admin-table--forms tbody {
+    display: block;
+  }
+  .emf-admin-table--forms tr {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "title title title actions"
+      "status entries completion completion";
+    align-items: center;
+    gap: var(--emf-admin-gap-field) var(--emf-admin-gap-group);
+    padding: var(--emf-admin-pad-card);
+    border-block-end: 1px solid var(--emf-admin-hairline);
+  }
+  .emf-admin-table--forms tr:last-child {
+    border-block-end: 0;
+  }
+  .emf-admin-table--forms td {
+    padding: 0;
+    border: 0;
+  }
+  .emf-admin-ft__title {
+    grid-area: title;
+    min-inline-size: 0;
+  }
+  .emf-admin-ft__title code {
+    overflow-wrap: anywhere;
+  }
+  .emf-admin-ft__status {
+    grid-area: status;
+  }
+  .emf-admin-table--forms .emf-admin-ft__entries {
+    grid-area: entries;
+    display: flex;
+    /* the "new" badge drops under the count, so wide system fonts never push the card sideways (V3-36) */
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--emf-admin-gap-field);
+    text-align: start;
+  }
+  .emf-admin-table--forms .emf-admin-ft__entries > * {
+    margin-inline-start: 0;
+  }
+  .emf-admin-ft__count {
+    display: none;
+  }
+  .emf-admin-ft__unit {
+    display: inline;
+    color: var(--emf-admin-subtle);
+  }
+  /* the phone card keeps completion and Edit (V3-36) */
+  .emf-admin-table--forms td.emf-admin-ft__completion {
+    grid-area: completion;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--emf-admin-subtle);
+  }
+  .emf-admin-table--forms .emf-admin-ft__completion .emf-admin-completion {
+    display: inline;
+  }
+  .emf-admin-table--forms .emf-admin-ft__completion .emf-admin-meter {
+    display: none;
+  }
+  .emf-admin-table--forms .emf-admin-ft__completion .emf-admin-completion::before {
+    content: "·";
+    margin-inline-end: var(--emf-admin-space-1);
+  }
+  .emf-admin-ft__updated {
+    display: none;
+  }
+  .emf-admin-ft__actions {
+    grid-area: actions;
+    justify-self: end;
+    align-self: start;
+  }
+}
+/* Shortcut list (Entries "?"). */
+.emf-admin-keys {
+  display: grid;
+  gap: var(--emf-admin-gap-field);
+  margin: 0;
+}
+.emf-admin-keys__row {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--emf-admin-gap-group);
+}
+.emf-admin-keys dt {
+  display: flex;
+  gap: var(--emf-admin-space-1);
+}
+.emf-admin-keys dd {
+  margin: 0;
+}
+.emf-admin-kbd {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 24px;
+  block-size: 24px;
+  padding: 0 var(--emf-admin-space-1);
+  border-radius: var(--emf-admin-radius-sm);
+  background: var(--emf-admin-recessed);
+  box-shadow: inset 0 -1px 0 var(--emf-admin-line);
+  font: 600 12px / 1 var(--emf-admin-mono);
+}
+/* Entry id: last in the drawer, small and muted, with copy. */
+.emf-admin-entry-id {
+  display: flex;
+  align-items: center;
+  gap: var(--emf-admin-gap-field);
+  margin: 0;
+  padding-block-start: var(--emf-admin-space-3);
+  border-block-start: 1px solid var(--emf-admin-hairline);
+  color: var(--emf-admin-subtle);
+  font-size: 12px;
+}
+.emf-admin-entry-id code {
+  font-family: var(--emf-admin-mono);
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,79 @@
+{
+  "name": "@emforms/sdk",
+  "version": "1.0.0",
+  "description": "emforms add-on API: defineAddon, defineField, defineIntegration, defineTheme, the runtime registry and the admin UI kit.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aaharidy/emforms.git",
+    "directory": "packages/sdk"
+  },
+  "homepage": "https://github.com/aaharidy/emforms/tree/main/packages/sdk#readme",
+  "bugs": {
+    "url": "https://github.com/aaharidy/emforms/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./admin": {
+      "types": "./dist/admin.d.ts",
+      "default": "./dist/admin.js"
+    },
+    "./admin-ui": {
+      "types": "./dist/admin-ui.d.ts",
+      "default": "./dist/admin-ui.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "pnpm run test:node && pnpm run test:workerd",
+    "test:node": "vitest run --config vitest.config.ts",
+    "test:workerd": "vitest run --config vitest.workerd.config.ts"
+  },
+  "dependencies": {
+    "@emforms/schema": "workspace:^",
+    "zod": "catalog:"
+  },
+  "peerDependencies": {
+    "@cloudflare/kumo": "^2.6.0",
+    "@phosphor-icons/react": "^2.1.10",
+    "react": "^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@cloudflare/kumo": {
+      "optional": true
+    },
+    "@phosphor-icons/react": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@cloudflare/kumo": "catalog:",
+    "@cloudflare/vitest-plugin": "catalog:",
+    "@phosphor-icons/react": "catalog:",
+    "@types/react": "catalog:",
+    "react": "catalog:",
+    "tsdown": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "keywords": [
+    "emforms",
+    "emdash",
+    "forms",
+    "sdk",
+    "addon"
+  ]
+}

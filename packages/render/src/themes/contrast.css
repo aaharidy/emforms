@@ -1,0 +1,46 @@
+/* emforms "Contrast" theme: black on white, square corners, heavy lines. Load after base.css. */
+@layer emforms {
+  .emf[data-theme="core/contrast"] {
+    --emf-accent: #000000;
+    --emf-accent-text: #ffffff;
+    --emf-bg: #ffffff;
+    --emf-text: #000000;
+    --emf-muted: #333333;
+    --emf-line: #000000;
+    --emf-field-bg: #ffffff;
+    --emf-error: #a50e0e;
+    --emf-radius: 0;
+    --emf-tint: #ececec;
+  }
+
+  .emf[data-theme="core/contrast"] .emf-input,
+  .emf[data-theme="core/contrast"] .emf-option {
+    border-width: 2px;
+  }
+
+  .emf[data-theme="core/contrast"][data-scheme="dark"] {
+    --emf-accent: #ffffff;
+    --emf-accent-text: #000000;
+    --emf-bg: #000000;
+    --emf-text: #ffffff;
+    --emf-muted: #d6d6d6;
+    --emf-line: #ffffff;
+    --emf-field-bg: #000000;
+    --emf-error: #ff8f8f;
+    --emf-tint: #262626;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .emf[data-theme="core/contrast"][data-scheme="auto"] {
+      --emf-accent: #ffffff;
+      --emf-accent-text: #000000;
+      --emf-bg: #000000;
+      --emf-text: #ffffff;
+      --emf-muted: #d6d6d6;
+      --emf-line: #ffffff;
+      --emf-field-bg: #000000;
+      --emf-error: #ff8f8f;
+      --emf-tint: #262626;
+    }
+  }
+}

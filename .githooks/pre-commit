@@ -1,0 +1,3 @@
+#!/bin/sh
+# Lint and format only the staged files (house rule: never repo-wide).
+pnpm exec biome check --staged --no-errors-on-unmatched --files-ignore-unknown=true

@@ -1,0 +1,246 @@
+/* Import admin: emf-imp-* classes on Kumo tokens. Logical properties only (RTL). No Tailwind utilities. */
+.emf-imp-page {
+  --emf-imp-text: var(--text-color-kumo-default, light-dark(oklch(21% 0.006 285.885), oklch(97% 0 0)));
+  /* EmDash headings use the default text colour; classic's Kumo strong is lighter (V3-02). */
+  --emf-imp-strong: var(--emf-imp-text);
+  /* Darker than Kumo subtle, which is 4.46:1 on the page background. */
+  --emf-imp-subtle: light-dark(oklch(51.5% 0 0), oklch(70.8% 0 0));
+  --emf-imp-base: var(--color-kumo-base, light-dark(#fff, oklch(17% 0 0)));
+  --emf-imp-recessed: light-dark(oklch(96% 0 0), var(--color-kumo-recessed, oklch(15% 0 0)));
+  --emf-imp-line: var(--color-kumo-line, light-dark(oklch(14.5% 0 0 / 0.1), oklch(32% 0 0)));
+  --emf-imp-hairline: var(--color-kumo-hairline, light-dark(oklch(93.5% 0 0), oklch(26.9% 0 0)));
+  --emf-imp-ok: var(--text-color-kumo-success, light-dark(oklch(43.2% 0.095 166.913), oklch(76.5% 0.177 163.223)));
+  --emf-imp-warn: var(--text-color-kumo-warning, light-dark(oklch(47.6% 0.114 61.907), oklch(82.8% 0.189 84.429)));
+  --emf-imp-danger: var(--text-color-kumo-danger, light-dark(oklch(50.5% 0.213 27.518), oklch(70.4% 0.191 22.216)));
+  --emf-imp-focus: var(--color-kumo-brand, oklch(57.72% 0.2324 260));
+  display: grid;
+  gap: var(--emf-admin-gap-page);
+  color: var(--emf-imp-text);
+}
+
+.emf-imp-title {
+  margin: 0 0 var(--emf-admin-space-1);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--emf-imp-strong);
+}
+
+.emf-imp-muted,
+.emf-imp-help {
+  margin: 0;
+  max-inline-size: 72ch;
+  color: var(--emf-imp-subtle);
+  font-size: 0.875rem;
+}
+
+.emf-imp-help {
+  font-size: 0.8125rem;
+}
+
+.emf-imp-loading {
+  display: flex;
+  align-items: center;
+  gap: var(--emf-admin-space-2);
+  margin: 0;
+}
+
+.emf-imp-empty {
+  display: grid;
+  justify-items: start;
+  gap: var(--emf-admin-space-2);
+  padding: var(--emf-admin-space-6);
+  border: 1px dashed var(--emf-imp-line);
+  border-radius: 8px;
+}
+
+.emf-imp-empty__title {
+  margin: 0;
+  font-size: 1.125rem;
+  color: var(--emf-imp-strong);
+}
+
+.emf-imp-list {
+  display: grid;
+  gap: var(--emf-admin-space-3);
+}
+
+.emf-imp-card {
+  display: grid;
+  gap: var(--emf-admin-space-3);
+  padding: var(--emf-admin-space-4);
+  border: 1px solid var(--emf-imp-line);
+  border-radius: 8px;
+  background: var(--emf-imp-base);
+}
+
+.emf-imp-card[data-ok="false"] {
+  border-inline-start: 3px solid var(--emf-imp-danger);
+}
+
+.emf-imp-card__head {
+  display: grid;
+  gap: var(--emf-admin-space-1);
+}
+
+.emf-imp-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--emf-admin-space-1) var(--emf-admin-space-4);
+  margin: 0;
+  padding-inline-start: var(--emf-admin-space-8);
+  color: var(--emf-imp-subtle);
+  font-size: 0.8125rem;
+}
+
+.emf-imp-tag {
+  font-weight: 600;
+  color: var(--emf-imp-text);
+}
+
+.emf-imp-tag[data-tone="danger"] {
+  color: var(--emf-imp-danger);
+}
+
+.emf-imp-group__title {
+  margin: 0 0 var(--emf-admin-space-1);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--emf-imp-strong);
+}
+
+.emf-imp-notes {
+  display: grid;
+  gap: 0.125rem;
+  margin: 0;
+  padding-inline-start: var(--emf-admin-space-4);
+  list-style: disc;
+  font-size: 0.8125rem;
+}
+
+.emf-imp-notes li[data-level="drop"] {
+  color: var(--emf-imp-danger);
+}
+
+.emf-imp-notes li[data-level="info"] {
+  color: var(--emf-imp-text);
+}
+
+.emf-imp-details > summary {
+  cursor: pointer;
+  inline-size: fit-content;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.emf-imp-details > summary:focus-visible,
+.emf-imp-results a:focus-visible {
+  outline: 2px solid var(--emf-imp-focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.emf-imp-table {
+  inline-size: 100%;
+  margin-block-start: var(--emf-admin-space-2);
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+
+.emf-imp-table th,
+.emf-imp-table td {
+  padding: var(--emf-admin-space-2);
+  border-block-end: 1px solid var(--emf-imp-hairline);
+  text-align: start;
+  vertical-align: top;
+}
+
+.emf-imp-row > th {
+  border-inline-start: 3px solid var(--emf-imp-ok);
+  font-weight: 500;
+}
+
+.emf-imp-row[data-state="changed"] > th {
+  border-inline-start-color: var(--emf-imp-warn);
+}
+
+.emf-imp-row[data-state="dropped"] > th {
+  border-inline-start-color: var(--emf-imp-danger);
+}
+
+.emf-imp-table th[scope="col"] {
+  color: var(--emf-imp-subtle);
+  font-weight: 600;
+}
+
+.emf-imp-row__label {
+  display: block;
+}
+
+.emf-imp-code {
+  color: var(--emf-imp-subtle);
+  font-size: 0.75rem;
+}
+
+.emf-imp-drop {
+  color: var(--emf-imp-danger);
+  font-weight: 600;
+}
+
+.emf-imp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--emf-admin-space-4);
+  padding-block-start: var(--emf-admin-space-2);
+  border-block-start: 1px solid var(--emf-imp-hairline);
+}
+
+.emf-imp-option {
+  display: grid;
+  gap: var(--emf-admin-space-1);
+}
+
+.emf-imp-buttons {
+  display: flex;
+  gap: var(--emf-admin-space-2);
+}
+
+.emf-imp-run {
+  display: grid;
+  gap: var(--emf-admin-space-3);
+}
+
+.emf-imp-results {
+  display: grid;
+  gap: var(--emf-admin-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+.emf-imp-results li[data-ok="false"] {
+  color: var(--emf-imp-danger);
+}
+
+@media (max-width: 40rem) {
+  .emf-imp-table thead {
+    display: none;
+  }
+
+  .emf-imp-table tr,
+  .emf-imp-table th,
+  .emf-imp-table td {
+    display: block;
+  }
+
+  .emf-imp-table td:empty {
+    display: none;
+  }
+
+  .emf-imp-table td[data-label]::before {
+    content: attr(data-label) ": ";
+    color: var(--emf-imp-subtle);
+  }
+}
